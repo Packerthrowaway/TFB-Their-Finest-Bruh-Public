@@ -1779,6 +1779,117 @@ SOV_unit_buffer_for_asian_threat = {
 	}
 }
 
+# Released once Japan is busy with the USA, so these divisions can go west (the Siberian divisions)
+SOV_unit_buffer_for_asian_threat_extra = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		surrender_progress < 0.35
+		NOT = {
+			AND = {
+				has_war_with = GER
+				JAP = { has_war_with = USA }
+				NOT = { has_war_with = JAP }
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.05
+		order_id = 2 # must differ from SOV_unit_buffer_for_asian_threat, otherwise they split the ratio instead of adding up
+		states = {
+			563
+			561
+			657
+			408
+			409
+		}
+		area = asia
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = yes
+	}
+}
+
+# SOV_coming_to_getcha_iran = {
+# 	allowed = {
+# 		original_tag = SOV
+# 	}
+# 	enable = {
+# 		has_completed_focus = SOV_preemptive_invasion_of_iran
+# 		PER = {
+# 			exists = yes
+# 			is_in_faction = no
+# 			is_subject = no
+# 			has_capitulated = no
+# 		}
+# 	}
+# 	abort = {
+# 		OR = {
+# 			surrender_progress > 0.5 #we have bigger fish to fry
+# 			PER = {
+# 				OR = {
+# 					exists = no
+# 					is_in_faction = yes
+# 					is_subject = yes
+# 					has_capitulated = yes
+# 				}
+# 			}
+# 		}
+# 	}
+# 	ai_strategy = {
+# 		type = antagonize
+# 		id = PER
+# 		value = 200
+# 	}
+# 	ai_strategy = {
+# 		type = conquer
+# 		id = PER
+# 		value = 200
+# 	}
+# }
+
+# SOV_ENG_tagteam_iran = {
+# 	allowed = {
+# 		OR = {
+# 			original_tag = SOV
+# 			original_tag = ENG
+# 			original_tag = RAJ
+# 		}
+# 	}
+# 	enable = {
+# 		has_completed_focus = SOV_preemptive_invasion_of_iran
+# 		has_global_flag = SOV_agreed_anglo_soviet_invasion_of_iran_flag
+# 		RAJ = {
+# 			is_in_faction_with = ENG
+# 		}
+# 		PER = {
+# 			exists = yes
+# 			is_in_faction = no
+# 			is_subject = no
+# 		}
+# 	}
+# 	abort = {
+# 		OR = {
+# 			surrender_progress > 0.5 #we have bigger fish to fry
+# 			PER = {
+# 				OR = {
+# 					exists = no
+# 					is_in_faction = yes
+# 					is_subject = yes
+# 				}
+# 			}
+# 		}
+# 	}
+# 	ai_strategy = {
+# 		type = conquer
+# 		id = PER
+# 		value = 200
+# 	}
+# }
 
 SOV_boost_div_upgrades = { #lets make sure sov upgrades divs when at war
 	allowed = {
@@ -1828,6 +1939,32 @@ SOV_defend_blitzkrieg  = {#Only perform careful attacks, we want to defend while
 		execution_type = careful
 		execute_order = no
 	}
+	
+	ai_strategy = {
+		type = front_control
+
+		tag = ROM
+
+		ratio = 0.2
+
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = GER
+		value = 20
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = ROM
+		value = 10
+	}
+
 
 }
 
@@ -1856,6 +1993,31 @@ SOV_defend_blitzkrieg_2  = {#Only perform careful attacks, we want to defend for
 		ordertype = front
 		execution_type = careful
 	}
+	
+	ai_strategy = {
+		type = front_control
+
+		tag = ROM
+
+		ratio = 0.2
+
+		priority = 100
+		ordertype = front
+		execution_type = careful
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = GER
+		value = 40
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = ROM
+		value = 20
+	}
+
 
 }
 
@@ -1870,7 +2032,108 @@ SOV_wants_civ = {
 	ai_strategy = {
 		type = building_target
 		id = industrial_complex
-		value = 85
+		value = 95
+	}
+}
+
+# We need a minimal amount of dockyards for lend-lease convoys
+SOV_wants_dockyards = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		is_historical_focus_on = yes
+		date > 1938.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = dockyard_to_military_factory_ratio
+		value = 10
+	}
+	ai_strategy = {
+		type = building_target
+		id = dockyard
+		value = 17
+	}
+	 ai_strategy = {
+          type = build_building
+          id = dockyard
+          target = 408    # Vladivostok
+          value = 100
+  }
+}
+
+SOV_wants_only_mils_in_great_patriotic_war = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		is_historical_focus_on = yes
+		date > 1939.6.1
+		date < 1943.6.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 220
+	}
+}
+
+SOV_support_equipment_priority = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1938.9.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = 40
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = support_equipment
+		value = 4
+	}
+}
+
+SOV_convoys_for_lend_lease = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		is_historical_focus_on = yes
+		has_equipment = {
+			convoy < 1000
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = unit_ratio
+		id = convoy
+		value = 200
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = capital_ship
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = screen_ship
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = submarine
+		value = -1000
 	}
 }
 
@@ -2034,6 +2297,9 @@ SOV_defense_in_depth = {
 			253 #Ivanovo
 			248 #Yaroslavl
 			223 #Tula
+			242 #Smolensk
+			246 #Rzhev
+			247 #Kalinin
 		}
 
 		area = defend_moscow_zone #Hold in reserve until the line encroaches
@@ -2294,6 +2560,208 @@ SOV_dont_send_all_convoys_on_holiday_to_vladivostok = {
 		type = naval_avoid_region
 		id = 79 #sea of japan
 		value = 150
+	}
+}
+
+SOV_historical_dont_attack_poland_too_early = {
+	allowed = { original_tag = SOV }
+	enable = {
+		is_historical_focus_on = yes
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = POL
+		value = -300
+	}
+}
+
+SOV_cant_stop_wont_stop = {
+	allowed = { original_tag = SOV }
+	enable = {
+		is_historical_focus_on = yes
+		date > 1943.9.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = 0.15  #FEED THE MEATGRINDER
+	}
+}
+
+SOV_dont_build_extra = {
+	allowed = { original_tag = SOV }
+	enable = {
+		is_historical_focus_on = yes
+		date > 1941.6.1
+		date < 1942.3.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = -0.30 
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -25
+	}
+}
+
+SOV_prepare_for_war = {
+	allowed = { original_tag = SOV }
+	enable = {
+		date > 1939.9.1
+		threat > 0.5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = 0.10
+	}
+}
+
+
+
+# SOV_lets_prep_for_more_advanced_heavy_tanks = {
+# 	allowed = {
+# 		original_tag = SOV
+# 	}
+# 	enable = {
+# 		date > 1938.6.1
+# 		OR = {
+# 			has_tech = basic_medium_tank
+# 			has_tech = basic_medium_tank_chassis
+# 		}
+		
+# 	}
+
+# 	abort = {
+# 		OR = {
+# 			has_tech = basic_heavy_tank_chassis
+# 			has_tech = basic_heavy_tank
+# 		}
+# 	}
+
+# 	ai_strategy = {
+# 		type = research_weight_factor
+# 		id = basic_heavy_tank_chassis
+# 		value = 200
+# 	}
+
+# 	ai_strategy = {
+# 		type = research_weight_factor
+# 		id = basic_heavy_tank
+# 		value = 200
+# 	}
+# }
+
+# SOV_lets_get_some_kv_tanks = {
+# 	allowed = {
+# 		original_tag = SOV
+# 	}
+# 	enable = {
+# 		date > 1939.6.1
+# 		OR = {
+# 			has_tech = improved_medium_tank_chassis
+# 			has_tech = improved_medium_tank
+# 		}
+# 	}
+
+# 	abort = {
+# 		OR = {
+# 			has_tech = improved_heavy_tank_chassis
+# 			has_tech = improved_heavy_tank
+# 		}
+# 	}
+
+# 	ai_strategy = {
+# 		type = research_weight_factor
+# 		id = improved_heavy_tank_chassis
+# 		value = 200
+# 	}
+
+# 	ai_strategy = {
+# 		type = research_weight_factor
+# 		id = improved_heavy_tank
+# 		value = 200
+# 	}
+# }
+
+# SOV_lets_get_some_is_tanks = {
+# 	allowed = {
+# 		original_tag = SOV
+# 	}
+# 	enable = {
+# 		date > 1941.1.1
+# 		has_tech = improved_heavy_tank_chassis
+# 	}
+
+# 	abort = {
+# 		has_tech = advanced_heavy_tank_chassis
+# 	}
+
+# 	ai_strategy = {
+# 		type = research_weight_factor
+# 		id = advanced_heavy_tank_chassis
+# 		value = 200
+# 	}
+# }
+
+SOV_we_need_more_tanks_to_smash_the_german_lines = {
+	allowed = { original_tag = SOV }
+	enable = {
+		date > 1941.1.1
+		any_enemy_country = {
+			is_major = yes 
+		}
+		surrender_progress < 0.25 # Stop when pushed back too far as we won't have resources
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {	
+		type = role_ratio
+		id = armor
+		value = 3
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = heavy_armor
+		value = 1
+	}
+}
+
+#### FORCE CONCENTRATION
+
+# Spread out before barbarossa
+SOV_aifc_linear_defence = {
+	allowed = { original_tag = SOV }
+	enable = {
+		# We have split Poland up 
+		OR = {
+			owns_state = 96
+			owns_state = 95
+			owns_state = 94
+			owns_state = 93
+			owns_state = 92
+		}
+	}
+	abort = {
+		OR ={
+			# Winter Offensive, Right
+			date > 1941.12.1
+			# Desperate Defence
+			surrender_progress > 0.45
+		}
+	}
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = -100  # Just don't
 	}
 }
 

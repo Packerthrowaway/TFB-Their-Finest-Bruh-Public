@@ -549,6 +549,39 @@ on_actions = {
 			}
 			if = {
 				limit = {
+					has_game_rule = {
+						rule = vanilla_romania
+						option = DISABLED
+					}
+				}
+				set_global_flag = tfb_romania_flag
+				ROM = {
+					set_country_flag = ROM_tfb_focus_tree
+				}
+			}
+			else = {
+				set_global_flag = vanilla_romania_flag
+				ROM = { 
+					load_focus_tree = ba_romanian_focus 
+					remove_dynamic_modifier = { modifier = ROM_iron_guard }
+					remove_dynamic_modifier = { modifier = ROM_king_carol_ii }
+					set_popularities = {
+						democratic = 60
+						fascism = 15
+						communism = 2
+						neutrality = 23
+					}
+					set_war_support = 0.45
+					set_politics = {
+						ruling_party = democratic
+						last_election = "1933.12.20"
+						election_frequency = 48
+						elections_allowed = yes
+					}
+				}
+			}
+			if = {
+				limit = {
 					OR = {
 						has_game_rule = {
 							rule = vanilla_siam
