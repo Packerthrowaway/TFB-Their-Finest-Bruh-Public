@@ -1160,6 +1160,17 @@ country_event = { #Someone attacked us :'(
 
 		FROM = { country_event = { id = denmark_occupation_event.2 hours = 1 } }	
 
+		if = {
+			limit = {
+				is_in_faction = yes
+			}
+			leave_faction = yes
+		}
+		hidden_effect = {
+			set_rule = { can_join_factions = no }
+			set_country_flag = DEN_cannot_join_factions_flag
+		}
+
 		custom_effect_tooltip = if_they_accept_tt
 		effect_tooltip = {
 			FROM = { puppet = ROOT }
@@ -1598,6 +1609,15 @@ country_event = { #Denmark is refused to become a puppet
 		add_to_variable = {
 			DEN_resistance_damage_to_garrison_on_our_occupied_states = 0.1
 			tooltip = resistance_damage_to_garrison_on_our_occupied_states_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = DEN_cannot_join_factions_flag
+				}
+				set_rule = { can_join_factions = yes }
+				clr_country_flag = DEN_cannot_join_factions_flag
+			}
 		}
 		# hidden_effect = {
 		# 	play_song = "danish_song_of_liberation"
