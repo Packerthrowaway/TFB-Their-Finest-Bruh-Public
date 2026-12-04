@@ -2099,6 +2099,14 @@ ITA_italianisation_decisions = {
 		complete_effect = {
 			every_controlled_state = {
 				limit = {
+					# Only the southern French states Italy gets in germany.104
+					OR = {
+						state = 735 # Savoy
+						state = 1 # Corsica
+						state = 851 # Var
+						state = 32 # Rhone Alpes
+						state = 21 # Bouches-du-Rhone
+					}
 					is_core_of = FRA
 					NOT = { is_core_of = ITA }
 				}
