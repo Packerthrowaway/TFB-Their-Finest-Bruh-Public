@@ -710,6 +710,15 @@ country_event = {
 
 		picture = GFX_report_event_royal_palace
 		is_triggered_only = yes
+		trigger = {
+			original_tag = ROM
+			NOT = {
+				OR = {
+					has_government = communism
+					has_country_flag = ROM_republic_flag
+				}
+			}
+		}		
 		minor_flavor = yes
 		option = { #Finally, no longer a barn!
 			name = BA_romania_flavour.9.a
@@ -1697,6 +1706,7 @@ country_event = {
 	option = {
 		name = BA_romania_flavour.33.a # Queen Mother Helen
 		add_country_leader_trait  = ROM_regency_queen_helen
+		set_country_flag = ROM_michael_mentored_by_helen
 	}
 	option = {
 		name = BA_romania_flavour.33.b # The Patriarch
@@ -1709,10 +1719,12 @@ country_event = {
 		else = {
 			custom_effect_tooltip = ROM_patriarch_miron_tt
 		}
+		set_country_flag = ROM_michael_mentored_by_patriarch
 	}
 	option = {
 		name = BA_romania_flavour.33.c # High Court President
 		add_country_leader_trait  = ROM_regency_high_court
+		set_country_flag = ROM_michael_mentored_by_court
 	}
 }
 
@@ -1767,15 +1779,39 @@ country_event = {
 		option = { #Happy birthday my king!
 			name = BA_romania_flavour.35.a
 			add_stability = 0.01
-			if = {
-				limit = {
-					has_completed_focus = ROM_the_palace_coup
-				}
-				retire_character = ROM_regency_council				
-				promote_character = {
-					character = ROM_king_michael
-					ideology = despotism
-				}				
+				if = {
+					limit = {
+						has_completed_focus = ROM_the_palace_coup
+					}
+					retire_character = ROM_regency_council				
+					promote_character = {
+						character = ROM_king_michael
+						ideology = despotism
+					}
+					if = {
+						limit = { has_country_flag = ROM_michael_mentored_by_helen }
+						add_trait = {
+							character = ROM_king_michael
+							ideology = despotism
+							trait = ROM_regency_queen_helen_mentor
+						}
+					}
+					else_if = {
+						limit = { has_country_flag = ROM_michael_mentored_by_patriarch }
+						add_trait = {
+							character = ROM_king_michael
+							ideology = despotism
+							trait = ROM_regency_patriarch_mentor
+						}
+					}
+					else_if = {
+						limit = { has_country_flag = ROM_michael_mentored_by_court }
+						add_trait = {
+							character = ROM_king_michael
+							ideology = despotism
+							trait = ROM_regency_high_court_mentor
+						}
+					}							
 				hidden_effect = {
 					remove_ideas = ROM_king_michael_spirit_weak
 				}								
@@ -1795,13 +1831,15 @@ country_event = {
 	trigger = {
 		original_tag = ROM
 		has_war_with = SOV
+		is_in_faction_with = GER
+		GER = {
+			is_faction_leader = yes
+			has_government = fascism
+			has_war_with = SOV
+		}
 		controls_state = 192 # Odessa
 		controls_state = 198 # Balta
 		controls_state = 834 # Tiraspol
-	}
-
-	mean_time_to_happen = {
-		days = 45
 	}
 
 	option = {
@@ -1826,10 +1864,74 @@ country_event = {
 
 	option = {
 		name = BA_romania_flavour.37.a # Ernest Urdareanu
+		if = {
+			limit = {
+				amount_taken_ideas = {
+					amount > 2
+					slots = { political_advisor }
+				}
+			}
+			custom_effect_tooltip = ROM_advisor_dismissed_for_carol_tt
+			add_political_power = 100
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			hidden_effect = {
+				random_character = {
+					limit = {
+						is_political_advisor = yes
+						advisor_can_be_fired = { slot = political_advisor }
+						NOT = { is_character = ROM_armand_calinescu }
+					}
+					add_trait = {
+						slot = political_advisor
+						trait = ROM_dismissed_advisor_trait
+					}
+					ROOT = {
+						remove_ideas_with_trait = ROM_dismissed_advisor_trait
+					}
+					remove_trait = {
+						slot = political_advisor
+						trait = ROM_dismissed_advisor_trait
+					}
+				}
+			}
+		}
 		add_ideas = ROM_ernest_urdarianu
 	}
 	option = {
 		name = BA_romania_flavour.37.b # Grigore Gafencu
+		if = {
+			limit = {
+				amount_taken_ideas = {
+					amount > 2
+					slots = { political_advisor }
+				}
+			}
+			custom_effect_tooltip = ROM_advisor_dismissed_for_carol_tt
+			add_political_power = 100
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			hidden_effect = {
+				random_character = {
+					limit = {
+						is_political_advisor = yes
+						advisor_can_be_fired = { slot = political_advisor }
+						NOT = { is_character = ROM_armand_calinescu }
+					}
+					add_trait = {
+						slot = political_advisor
+						trait = ROM_dismissed_advisor_trait
+					}
+					ROOT = {
+						remove_ideas_with_trait = ROM_dismissed_advisor_trait
+					}
+					remove_trait = {
+						slot = political_advisor
+						trait = ROM_dismissed_advisor_trait
+					}
+				}
+			}
+		}
 		add_ideas = ROM_grigore_gafencu
 	}
 }
@@ -3666,7 +3768,7 @@ country_event = { # Ask the Allies for intervention - Yes
 
 	option = {
 		name = BA_romania_another_great_game.51.a
-		set_country_flag = ROM_allies_will_intervene
+		set_country_flag = ROM_allies_promise_to_intervene
 	}
 }
 country_event = { # Ask the Allies for intervention - No
@@ -3956,7 +4058,7 @@ country_event = { # No, we do not annex BUL
 	id = BA_romania_bulgaria_ssr.112
 	title = BA_romania_bulgaria_ssr.112.t
 	desc = BA_romania_bulgaria_ssr.112.d
-picture = GFX_report_event_generic_sign_treaty1
+	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes 
 
 	option = {
@@ -3968,7 +4070,7 @@ country_event = {	#Romania requests Moldova
 	id = BA_romania.1
 	title = BA_romania.1.t
 	desc = BA_romania.1.d
-picture = GFX_report_event_generic_conference
+
 	picture = GFX_report_event_generic_sign_treaty1
 
 	is_triggered_only = yes
@@ -4031,7 +4133,7 @@ country_event = {	#USSR gives Moldova
 	id = BA_romania.2
 	title = BA_romania.2.t
 	desc = BA_romania.2.d
-picture = GFX_report_event_generic_sign_treaty3
+
 	picture = GFX_report_event_generic_sign_treaty3
 
 	is_triggered_only = yes
@@ -4045,7 +4147,7 @@ country_event = {	#USSR refuses
 	id = BA_romania.3
 	title = BA_romania.3.t
 	desc = BA_romania.3.d
-picture = GFX_report_event_generic_sign_treaty2
+
 	picture = GFX_report_event_soviets_angry_1
 
 	is_triggered_only = yes
@@ -4442,6 +4544,10 @@ country_event = {
 		ai_chance = {
 			base = 1
 			modifier = {
+				factor = 0
+				is_subject_of = FROM
+			}
+			modifier = {
 				add = 1
 				has_opinion = {
 					target = FROM
@@ -4509,6 +4615,17 @@ country_event = {
 		annex_country = {
 			target = FROM
 			transfer_troops = yes
+		}
+		if = {
+			limit = {
+				FROM = {
+					BUL_is_balkan_nation = yes
+				}
+				NOT = {
+					has_cosmetic_tag = UBF_united_balkan_federation
+				}
+			}
+			set_cosmetic_tag = UBF_united_balkan_federation
 		}
 	}
 }
