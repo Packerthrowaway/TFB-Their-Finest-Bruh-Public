@@ -854,15 +854,6 @@
 		bypass = {
 		}
 
-		available = {
-			power_balance_value = {
-				id = SOV_purge_bop
-				value < -0.7
-			}
-		}
-
-		
-
 		completion_reward = {
 			IF = {
 				LIMIT = {NOT = {has_country_flag = SOV_big_purge_decision4_flag}}
@@ -870,7 +861,7 @@
 				id = SOV_purge_bop
 				value = 0.1
 				}
-				add_stability = -0.1
+				add_stability = -0.2
 			custom_effect_tooltip = SOV_purge_purge13_tt
 			hidden_effect = {
 			
@@ -2134,8 +2125,6 @@
 				POL = {has_capitulated = yes}
 				POL = {surrender_progress > 0.05 }
 				NOT = { country_exists = POL }
-				date > 1940.1.1
-				threat > 0.85
 			}
 		}
 
