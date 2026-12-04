@@ -1645,15 +1645,19 @@ ideas = {
 			}
 
 			cancel = {
-				if = {
-					OR = {
-						ENG = { surrender_progress > 0 }
-						NOR = { surrender_progress > 0 }
-						FRA = { surrender_progress > 0 }
-						BEL = { surrender_progress > 0 }
-						HOL = { surrender_progress > 0 }
-						POL = { has_capitulated = yes }
+				OR = {
+					# any_country skips tags that no longer exist (e.g. HOL after the DEI union annexes it)
+					any_country = {
+						OR = {
+							tag = ENG
+							tag = NOR
+							tag = FRA
+							tag = BEL
+							tag = HOL
+						}
+						surrender_progress > 0
 					}
+					POL = { has_capitulated = yes }
 				}
 			}
 
@@ -1680,15 +1684,19 @@ ideas = {
 			}
 
 			cancel = {
-				if = {
-					OR = {
-						ENG = { surrender_progress > 0 }
-						NOR = { surrender_progress > 0 }
-						FRA = { surrender_progress > 0 }
-						BEL = { surrender_progress > 0 }
-						HOL = { surrender_progress > 0 }
-						POL = { has_capitulated = yes }
+				OR = {
+					# any_country skips tags that no longer exist (e.g. HOL after the DEI union annexes it)
+					any_country = {
+						OR = {
+							tag = ENG
+							tag = NOR
+							tag = FRA
+							tag = BEL
+							tag = HOL
+						}
+						surrender_progress > 0
 					}
+					POL = { has_capitulated = yes }
 				}
 			}
 
