@@ -13606,12 +13606,6 @@
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			set_technology = {
-				militia_tech = 1
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
 			custom_effect_tooltip = SOV_war_mobilisation_focus_time_tt
 			hidden_effect = {
 				reduce_focus_completion_cost = {
@@ -14935,6 +14929,7 @@
 		completion_reward = {
 			219 = {
 				add_dynamic_modifier = { modifier = SOV_defend_city }
+				force_update_dynamic_modifier = yes # Raise fort cap before building
 				add_building_construction = {
 					type = bunker
 					level = 5
@@ -15114,6 +15109,7 @@
 		completion_reward = {
 			217 = {
 				add_dynamic_modifier = { modifier = SOV_defend_city }
+				force_update_dynamic_modifier = yes # Raise fort cap before building
 				add_building_construction = {
 					type = bunker
 					level = 5
@@ -15321,6 +15317,7 @@
 		completion_reward = {
 			195 = {
 				add_dynamic_modifier = { modifier = SOV_defend_city }
+				force_update_dynamic_modifier = yes # Raise fort cap before building
 				add_building_construction = {
 					type = bunker
 					level = 3
@@ -15364,6 +15361,8 @@
 					has_full_control_of_state = 195 #LENINGRAD
 				}
 				195 = { #LENINGRAD
+					add_dynamic_modifier = { modifier = SOV_krasnaya_gorka_battery scope = SOV }
+					force_update_dynamic_modifier = yes # Raise fort cap before building
 					add_building_construction = {
 						type = anti_air_building
 						level = 1
@@ -15387,7 +15386,6 @@
 						}
 						instant_build = yes
 					}
-					add_dynamic_modifier = { modifier = SOV_krasnaya_gorka_battery scope = SOV }
 				}
 			}
 			if = {
@@ -15580,6 +15578,16 @@
 		completion_reward = {
 			if = {
 				limit = {
+					controls_state = 137 #CRIMEA
+				}
+				137 = {
+					add_dynamic_modifier = { modifier = SOV_armored_battery_35 scope = SOV }
+					add_dynamic_modifier = { modifier = SOV_defend_city }
+					force_update_dynamic_modifier = yes # Raise fort cap before building
+				}
+			}
+			if = {
+				limit = {
 					has_full_control_of_state = 137 #CRIMEA
 				}
 				137 = { #CRIMEA
@@ -15600,15 +15608,6 @@
 						province = 3686
 						instant_build = yes
 					}
-				}
-			}
-			if = {
-				limit = {
-					controls_state = 137 #CRIMEA
-				}
-				137 = {
-					add_dynamic_modifier = { modifier = SOV_armored_battery_35 scope = SOV }
-					add_dynamic_modifier = { modifier = SOV_defend_city }
 				}
 			}
 		}
@@ -15779,6 +15778,10 @@
 				add_ideas = SOV_slacken_infantry 
 			}
 			custom_effect_tooltip = SOV_slacken_inf_tt
+
+			set_technology = {
+				militia_tech = 1
+			}
 		}
 	}
 
@@ -16079,11 +16082,6 @@
 		completion_reward = {
 			army_experience = -100
 			custom_effect_tooltip = SOV_generic_modify_red_army_tt
-			
-			custom_effect_tooltip = SOV_red_army_set_armor_defence_0_tt
-			set_variable = { SOV_red_army_armor_attack_factor_var = 0 }
-			custom_effect_tooltip = SOV_red_army_set_armor_attack_factor_0_tt
-			set_variable = { SOV_red_army_armor_defence_var = 0 }
 			add_to_variable = { SOV_red_army_cavalry_attack_factor_var = -0.1 tooltip = cavalry_attack_factor_tt }
 			add_to_variable = { SOV_red_army_cavalry_defence_factor_var = -0.1 tooltip = cavalry_defence_factor_tt }
 
