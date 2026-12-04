@@ -2186,7 +2186,11 @@ on_actions = {
 						name = JAP_threat_treaty_of_nanjing
 					}
 					set_country_flag = { flag = JAP_transfer_timer value = 1 days = 30 }
-					country_event = { id = japan.506 } 
+					add_ideas = JAP_volunteer_limit
+					add_relation_rule_override = {
+						can_send_volunteers = yes
+					}
+					country_event = { id = japan.506 }
 				}
 				if = {
 					limit = {
