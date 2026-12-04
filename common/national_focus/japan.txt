@@ -10958,13 +10958,22 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = JAP_crumbling_military_cabinet_idea_4
 				add_idea = JAP_crumbling_military_cabinet_idea_5
-			}	
+			}
+
+			set_technology = { militia_tech = 1 }
+
+			if = {
+				limit = { country_exists = MAN }
+				MAN = {
+					set_technology = { militia_tech = 1 }
+				}
+			}
 
 		}
 	}
 
 	focus = {
-		id = JAP_the_surrender_broadcast 
+		id = JAP_the_surrender_broadcast
 		icon = GFX_focus_JAP_gather_royal_pacifists_support
 		mutually_exclusive = { focus = JAP_japans_longest_day }
 		x = 1
