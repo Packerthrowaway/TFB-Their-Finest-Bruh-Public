@@ -666,7 +666,7 @@ country_event = {
 			
 		# }
 		effect_tooltip = {
-			455 = {
+			454 = {
 				transfer_state_to = IRQ
 			}
 		}
@@ -691,6 +691,9 @@ country_event = {
 	}
 	option = {
 		name = IRQ_political_events.24.b
+		trigger = {
+			NOT = { is_in_faction_with = FROM } # no break with the UK while Allied
+		}
 		ai_chance = {
 			base = 10
 		}
