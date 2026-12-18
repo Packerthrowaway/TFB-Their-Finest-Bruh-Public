@@ -406,293 +406,301 @@ country_event = {
 				original_tag = FRA
 				save_event_target_as = vichy_france
 				set_country_flag = vichy_france
-				every_state = { #transfer French colonial empire
-					limit = {
-						is_controlled_by = FRA
-						is_owned_by = FRA
-						OR = {
-							is_on_continent = africa
-							is_core_of = VIN
-							# is_core_of = CAM
-							# is_core_of = LAO
-							# is_core_of = LEB
-							is_core_of = SYR
-						}
-						# Keep French Indochina out of Vichy while Siam's limited war over it is ongoing
-						NOT = {
-							AND = {
-								OR = {
-									is_core_of = VIN
-									#is_core_of = CAM
-									#is_core_of = LAO
-								}
-								SIA = {
-									has_active_mission = SIA_limited_war_indochina
-									has_variable = limited_war_target
-									var:limited_war_target = { original_tag = FRA }
-								}
-							}
-						}
-					}
-					event_target:vichy_france = { transfer_state = PREV }
-				}
-				every_state = { #Vichy keeps Morocco and Algeria
-					limit = {
-						OR = {
-							is_controlled_by = ITA
-							is_controlled_by = GER
-							controller = { is_in_faction_with = GER }
-							controller = { is_in_faction_with = ITA }
-						}
-						is_owned_by = FRA
-						is_core_of = MOR
-						# Only Tunisia may stay
-						NOT = {
-							state = 458
-							state = 665
-						}
-					}
-					event_target:vichy_france = { transfer_state = PREV }
-				}
-				every_state = { # create_dynamic_country copies FRA's cores; Vichy keeps only its starting mainland states
-					limit = {
-						is_core_of = FRA
-						NOT = {
-							state = 1
-							state = 20
-							state = 21
-							state = 22
-							state = 25
-							state = 26
-							state = 31
-							state = 32
-							state = 33
-							state = 735
-							state = 851
-						}
-					}
-					remove_core_of = event_target:vichy_france
-				}
-				every_state = { #start resistance regardless of cores
-					limit = {
-						is_core_of = FRA
-						NOT = { # zone libre stays Vichy core land
-							state = 1
-							state = 20
-							state = 21
-							state = 22
-							state = 25
-							state = 26
-							state = 31
-							state = 32
-							state = 33
-							state = 735
-							state = 851
-						}
-					}
-					force_enable_resistance = {
-						occupier = PREV
-						occupied = FRA
-					}
-					start_resistance = PREV
-				}
-				every_state = {
-					limit = { #set up Vichy continental holdings
-						OR = {
-							state = 735
-							state = 21
-							state = 851
-							state = 32
-							state = 20
-							state = 26
-							state = 22
-							state = 31
-							state = 25
-							state = 33
-							state = 1
-						}
-						CONTROLLER = { 
+				if = {
+					limit = { has_country_flag = vichy_france } # option tooltip runs this in GER scope without creating Vichy
+					every_state = { #transfer French colonial empire
+						limit = {
+							is_controlled_by = FRA
+							is_owned_by = FRA
 							OR = {
-								original_tag = FRA
-								AND  = {
-									has_war_with = FRA
-									NOT = {	#Especially Switzerland can obtain states before the war
-										owns_state = PREV
+								is_on_continent = africa
+								is_core_of = VIN
+								# is_core_of = CAM
+								# is_core_of = LAO
+								# is_core_of = LEB
+								is_core_of = SYR
+							}
+							# Keep French Indochina out of Vichy while Siam's limited war over it is ongoing
+							NOT = {
+								AND = {
+									OR = {
+										is_core_of = VIN
+										#is_core_of = CAM
+										#is_core_of = LAO
+									}
+									SIA = {
+										has_active_mission = SIA_limited_war_indochina
+										has_variable = limited_war_target
+										var:limited_war_target = { original_tag = FRA }
 									}
 								}
 							}
-						} #failsafe for weird shit (tm)
+						}
+						event_target:vichy_france = { transfer_state = PREV }
 					}
-					add_core_of = event_target:vichy_france
-					event_target:vichy_france = { transfer_state = PREV }
-				}
-				310 = {
-					transfer_state_to = event_target:vichy_france
-					set_demilitarized_zone = yes
-				}
-				694 = {
-					transfer_state_to = event_target:vichy_france
-					set_demilitarized_zone = yes
-				}
-				if = {
-					limit = { ITA = { has_war_with = FRA } }
-					every_owned_state = {
+					every_state = { #Vichy keeps Morocco and Algeria
 						limit = {
 							OR = {
-								state = 21
+								is_controlled_by = ITA
+								is_controlled_by = GER
+								controller = { is_in_faction_with = GER }
+								controller = { is_in_faction_with = ITA }
+							}
+							is_owned_by = FRA
+							is_core_of = MOR
+							# Only Tunisia may stay
+							NOT = {
+								state = 458
+								state = 665
+							}
+						}
+						event_target:vichy_france = { transfer_state = PREV }
+					}
+					every_state = { # create_dynamic_country copies FRA's cores; Vichy keeps only its starting mainland states
+						limit = {
+							is_core_of = FRA
+							NOT = {
 								state = 1
+								state = 20
+								state = 21
+								state = 22
+								state = 25
+								state = 26
+								state = 31
+								state = 32
+								state = 33
 								state = 735
 								state = 851
 							}
-							has_state_flag = vichy_italian_conquest
 						}
-						set_state_owner_to = FRA
-						set_state_controller_to = ITA
-						add_contested_owner = event_target:vichy_france
-						# ITA = { transfer_state = PREV }
+						remove_core_of = event_target:vichy_france
 					}
-					
-					if = {
+					every_state = { #start resistance regardless of cores
 						limit = {
-							21 = { is_controlled_by = ITA }
-							851 = { is_controlled_by = ITA }
-							735 = { is_controlled_by = ITA } 
+							is_core_of = FRA
+							NOT = { # zone libre stays Vichy core land
+								state = 730 # St Pierre and Miquelon stays with Free France
+								state = 1
+								state = 20
+								state = 21
+								state = 22
+								state = 25
+								state = 26
+								state = 31
+								state = 32
+								state = 33
+								state = 735
+								state = 851
+							}
 						}
-						32 = {
+						force_enable_resistance = {
+							occupier = PREV
+							occupied = FRA
+						}
+						if = {
+							limit = { has_resistance = no } # German-occupied states already have one
+							start_resistance = FRA # target is the core holder, not the occupier
+						}
+					}
+					every_state = {
+						limit = { #set up Vichy continental holdings
+							OR = {
+								state = 735
+								state = 21
+								state = 851
+								state = 32
+								state = 20
+								state = 26
+								state = 22
+								state = 31
+								state = 25
+								state = 33
+								state = 1
+							}
+							CONTROLLER = { 
+								OR = {
+									original_tag = FRA
+									AND  = {
+										has_war_with = FRA
+										NOT = {	#Especially Switzerland can obtain states before the war
+											owns_state = PREV
+										}
+									}
+								}
+							} #failsafe for weird shit (tm)
+						}
+						add_contested_owner = FRA
+						add_core_of = event_target:vichy_france
+						event_target:vichy_france = { transfer_state = PREV }
+					}
+					310 = {
+						transfer_state_to = event_target:vichy_france
+						set_demilitarized_zone = yes
+					}
+					694 = {
+						transfer_state_to = event_target:vichy_france
+						set_demilitarized_zone = yes
+					}
+					if = {
+						limit = { ITA = { has_war_with = FRA } }
+						every_owned_state = {
+							limit = {
+								OR = {
+									state = 21
+									state = 1
+									state = 735
+									state = 851
+								}
+								has_state_flag = vichy_italian_conquest
+							}
 							set_state_owner_to = FRA
 							set_state_controller_to = ITA
 							add_contested_owner = event_target:vichy_france
+							# ITA = { transfer_state = PREV }
 						}
-						# ITA = { transfer_state = 32 }
-					}
 					
-				}
-				every_owned_state = {
-					limit = {
-						NOT = {
-							is_core_of = FRA
+						if = {
+							limit = {
+								21 = { is_controlled_by = ITA }
+								851 = { is_controlled_by = ITA }
+								735 = { is_controlled_by = ITA } 
+							}
+							32 = {
+								set_state_owner_to = FRA
+								set_state_controller_to = ITA
+								add_contested_owner = event_target:vichy_france
+							}
+							# ITA = { transfer_state = 32 }
 						}
+					
 					}
-					FRA = { add_state_claim = PREV } #Free France gets claims on all of Vichy, primarily so they can demand that shit back in a peacedeal
-				}
-				set_rule = { 
-					can_join_factions = no 
-					can_create_factions = no
-					can_not_declare_war = yes
-				}
-				set_capital = { state = 26 }
-				set_politics = {
-					ruling_party = fascism
-					elections_allowed = no
-				}
-				set_popularities = {
-					democratic = 22
-					fascism = 46
-					neutrality = 30
-					communism = 2
-				}
-				set_cosmetic_tag = FRA_VICHY
-				FRA = {
-					FRA_philippe_petain= {
-						set_nationality = event_target:vichy_france	
-					}
-					FRA_pierre_laval= {
-						set_nationality = event_target:vichy_france	
-					}
-				}
-				FRA_philippe_petain= {
-					add_country_leader_role = {
-						country_leader = {
-							expire = "1965.1.1"
-							ideology = fascism_ideology
-							traits = {
-								subservient_ultranationalist
+					every_owned_state = {
+						limit = {
+							NOT = {
+								is_core_of = FRA
 							}
 						}
-						promote_leader = yes
+						FRA = { add_state_claim = PREV } #Free France gets claims on all of Vichy, primarily so they can demand that shit back in a peacedeal
 					}
-				}
-				transfer_advisors_to_vichy = yes
-				set_variable = { FRA.FRA_naval_keep = 0.85}
-				set_variable = { FRA.FRA_air_keep = 1}
-				set_variable = { FRA.FRA_army_keep = 1}
-				set_variable = { FRA.FRA_stockpile_keep = 1}
-				set_variable = { FRA.FRA_legit = FRA.legitimacy }
+					set_rule = { 
+						can_join_factions = no 
+						can_create_factions = no
+						can_not_declare_war = yes
+					}
+					set_capital = { state = 26 }
+					set_politics = {
+						ruling_party = fascism
+						elections_allowed = no
+					}
+					set_popularities = {
+						democratic = 22
+						fascism = 46
+						neutrality = 30
+						communism = 2
+					}
+					set_cosmetic_tag = FRA_VICHY
+					FRA = {
+						FRA_philippe_petain= {
+							set_nationality = event_target:vichy_france	
+						}
+						FRA_pierre_laval= {
+							set_nationality = event_target:vichy_france	
+						}
+					}
+					FRA_philippe_petain= {
+						add_country_leader_role = {
+							country_leader = {
+								expire = "1965.1.1"
+								ideology = fascism_ideology
+								traits = {
+									subservient_ultranationalist
+								}
+							}
+							promote_leader = yes
+						}
+					}
+					transfer_advisors_to_vichy = yes
+					set_variable = { FRA.FRA_naval_keep = 0.85}
+					set_variable = { FRA.FRA_air_keep = 1}
+					set_variable = { FRA.FRA_army_keep = 1}
+					set_variable = { FRA.FRA_stockpile_keep = 1}
+					set_variable = { FRA.FRA_legit = FRA.legitimacy }
 
-				# Set Army Value, Caps at keeping 25% of the Army, minimum 5% of the Army
-				divide_variable = { FRA.FRA_legit = 4 } # For every 4 legitimacy, Gain 1 Army Unit
-				divide_variable = { FRA.FRA_legit = 100 } # For every 4 legitimacy, Gain 1 Army 
+					# Set Army Value, Caps at keeping 25% of the Army, minimum 5% of the Army
+					divide_variable = { FRA.FRA_legit = 4 } # For every 4 legitimacy, Gain 1 Army Unit
+					divide_variable = { FRA.FRA_legit = 100 } # For every 4 legitimacy, Gain 1 Army 
 				
-				if = { 
-					limit = { check_variable = { FRA.FRA_legit < 0.05 } } 
-					set_variable = { FRA.FRA_army_keep = 0.95 }
-				} 
-				else = {
-					subtract_from_variable = { FRA.FRA_army_keep = FRA_legit }
-				}
-
-				# Set Stockpile Value, Caps at keeping 20% of the Stockpile, but has a minimum of 5%
-				multiply_variable = { FRA.FRA_legit = 4 } # Revert the 4 per Unit Kept
-				divide_variable = { FRA.FRA_legit = 5 } # And make it 5 Legitimacy you get 1% 
-
-				if = { 
-					limit = { check_variable = { FRA.FRA_legit < 0.05 } } 
-					set_variable = { FRA.FRA_stockpile_keep = 0.95 }
-				} 
-				else = {
-					subtract_from_variable = { FRA.FRA_stockpile_keep = FRA.FRA_legit }
-				}
-
-				# ~2% Navy Kept per Focus Done (Max of 30%, Vanilla is 15%)
-				if = { limit = { FRA = { has_completed_focus = FRA_naval_rearmament }} subtract_from_variable = { FRA.FRA_naval_keep = 0.03 } } #3% for the first one
-				if = { limit = { FRA = { has_completed_focus = FRA_colonial_naval_bases }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_develop_colonial_dockyards }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_the_young_school }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_the_old_school }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_capital_ship_focus }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_rush_the_richelieus }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_carrier_focus }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_prioritize_the_joffre }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
-				#if = { limit = { FRA = { has_completed_focus = FRA_carrier_planes }} subtract_from_variable = { FRA_naval_keep = 0.02 } } Left out to keep sides balanced
-
-				# ~2% Air Kept per Focus Done for a max of 10% Air Force Kept (vanilla is 0%)
-				if = { limit = { FRA = { has_completed_focus = FRA_air_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_fighter_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.03 } } # Put at 3% to Keep Left/Right Balanced
-				if = { limit = { FRA = { has_completed_focus = FRA_heavy_fighter_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.03 } } # Put at 3% to Keep Left/Right Balanced
-				if = { limit = { FRA = { has_completed_focus = FRA_air_doctrine }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_bomber_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_heavy_bomber_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
-				if = { limit = { FRA = { has_completed_focus = FRA_naval_bomber_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
-
-				log = "% of French Stuff going to Vichy France: (Legitmacy [?FRA.FRA_legitimacy] - Army [?FRA.FRA_army_keep] - Navy [?FRA.FRA_naval_keep] - Air [?FRA.FRA_air_keep] - Stockpile [?FRA.FRA_stockpile_keep]"				
-
-				add_dynamic_modifier = { modifier = dockyard_cg_mod }
-				add_ideas = FRA_occupation_costs_4
-				load_focus_tree = vichy_french_focus
-				FRA = {
-					transfer_units_fraction = {
-						target = event_target:vichy_france
-						size = 0.95
-						stockpile_ratio = FRA.FRA_stockpile_keep
-						army_ratio = FRA.FRA_army_keep
-						navy_ratio = FRA.FRA_naval_keep
-						air_ratio = FRA.FRA_air_keep
+					if = { 
+						limit = { check_variable = { FRA.FRA_legit < 0.05 } } 
+						set_variable = { FRA.FRA_army_keep = 0.95 }
+					} 
+					else = {
+						subtract_from_variable = { FRA.FRA_army_keep = FRA.FRA_legit }
 					}
-				}
-				# Old one for Posterity
-				# FRA = {
-				# 	transfer_units_fraction = {
-				# 		target = event_target:vichy_france
-				# 		size = 0.95
-				# 		stockpile_ratio = 0.8
-				# 		army_ratio = 0.8
-				# 		navy_ratio = 0.85
-				# 		air_ratio = 1.0
-				# 	}
-				# }
-				if = {
-					limit = { FRA = { has_country_flag = become_vichy } }
-					change_tag_from = FRA
+
+					# Set Stockpile Value, Caps at keeping 20% of the Stockpile, but has a minimum of 5%
+					multiply_variable = { FRA.FRA_legit = 4 } # Revert the 4 per Unit Kept
+					divide_variable = { FRA.FRA_legit = 5 } # And make it 5 Legitimacy you get 1% 
+
+					if = { 
+						limit = { check_variable = { FRA.FRA_legit < 0.05 } } 
+						set_variable = { FRA.FRA_stockpile_keep = 0.95 }
+					} 
+					else = {
+						subtract_from_variable = { FRA.FRA_stockpile_keep = FRA.FRA_legit }
+					}
+
+					# ~2% Navy Kept per Focus Done (Max of 30%, Vanilla is 15%)
+					if = { limit = { FRA = { has_completed_focus = FRA_naval_rearmament }} subtract_from_variable = { FRA.FRA_naval_keep = 0.03 } } #3% for the first one
+					if = { limit = { FRA = { has_completed_focus = FRA_colonial_naval_bases }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_develop_colonial_dockyards }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_the_young_school }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_the_old_school }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_capital_ship_focus }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_rush_the_richelieus }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_carrier_focus }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_prioritize_the_joffre }} subtract_from_variable = { FRA.FRA_naval_keep = 0.02 } }
+					#if = { limit = { FRA = { has_completed_focus = FRA_carrier_planes }} subtract_from_variable = { FRA_naval_keep = 0.02 } } Left out to keep sides balanced
+
+					# ~2% Air Kept per Focus Done for a max of 10% Air Force Kept (vanilla is 0%)
+					if = { limit = { FRA = { has_completed_focus = FRA_air_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_fighter_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.03 } } # Put at 3% to Keep Left/Right Balanced
+					if = { limit = { FRA = { has_completed_focus = FRA_heavy_fighter_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.03 } } # Put at 3% to Keep Left/Right Balanced
+					if = { limit = { FRA = { has_completed_focus = FRA_air_doctrine }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_bomber_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_heavy_bomber_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
+					if = { limit = { FRA = { has_completed_focus = FRA_naval_bomber_focus }} subtract_from_variable = { FRA.FRA_air_keep = 0.02 } }
+
+					log = "% of French Stuff going to Vichy France: (Legitmacy [?FRA.legitimacy] - Army [?FRA.FRA_army_keep] - Navy [?FRA.FRA_naval_keep] - Air [?FRA.FRA_air_keep] - Stockpile [?FRA.FRA_stockpile_keep]"				
+
+					add_dynamic_modifier = { modifier = dockyard_cg_mod }
+					add_ideas = FRA_occupation_costs_4
+					load_focus_tree = vichy_french_focus
+					FRA = {
+						transfer_units_fraction = {
+							target = event_target:vichy_france
+							size = 0.95
+							stockpile_ratio = FRA.FRA_stockpile_keep
+							army_ratio = FRA.FRA_army_keep
+							navy_ratio = FRA.FRA_naval_keep
+							air_ratio = FRA.FRA_air_keep
+						}
+					}
+					# Old one for Posterity
+					# FRA = {
+					# 	transfer_units_fraction = {
+					# 		target = event_target:vichy_france
+					# 		size = 0.95
+					# 		stockpile_ratio = 0.8
+					# 		army_ratio = 0.8
+					# 		navy_ratio = 0.85
+					# 		air_ratio = 1.0
+					# 	}
+					# }
+					if = {
+						limit = { FRA = { has_country_flag = become_vichy } }
+						change_tag_from = FRA
+					}
 				}
 			}
 		}
