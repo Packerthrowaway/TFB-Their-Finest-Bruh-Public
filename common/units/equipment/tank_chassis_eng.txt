@@ -668,25 +668,27 @@ equipments = {
 					tank_armament_tier_small_3
 					tank_armament_tier_medium_1
 					tank_armament_tier_medium_2
-					tank_armament_tier_medium_3
+
 				}
 			}
 			turret_type_slot = 	{		
 				required = yes
 				allowed_module_categories = {
 					# Medium Turrets
-					tank_medium_turret_old
-					# Heavy Turrets
-					tank_heavy_turret_type_1
-					tank_heavy_turret_type_casemate
-					tank_heavy_turret_type_open_casemate
+					tank_medium_turret_type_1
+					tank_medium_turret_type_2
 				}
 			}
 			suspension_type_slot = inherit
 			armor_type_slot = inherit
 			engine_type_slot = inherit
 			special_type_slot_1 = inherit
-			special_type_slot_2 = inherit
+			special_type_slot_2 = {
+				required = yes
+				allowed_module_categories = {
+					tank_secondary_turret_2
+				}
+			}
 			special_type_slot_3 = inherit
 			special_type_slot_4 = inherit
 		}
@@ -724,7 +726,12 @@ equipments = {
 			armor_type_slot = inherit
 			engine_type_slot = inherit
 			special_type_slot_1 = inherit
-			special_type_slot_2 = inherit
+			special_type_slot_2 = {
+				required = no
+				allowed_module_categories = {
+					tank_special_module
+				}
+			}
 			special_type_slot_3 = inherit
 			special_type_slot_4 = inherit
 			special_type_slot_5 = {
