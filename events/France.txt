@@ -454,9 +454,41 @@ country_event = {
 					}
 					event_target:vichy_france = { transfer_state = PREV }
 				}
+				every_state = { # create_dynamic_country copies FRA's cores; Vichy keeps only its starting mainland states
+					limit = {
+						is_core_of = FRA
+						NOT = {
+							state = 1
+							state = 20
+							state = 21
+							state = 22
+							state = 25
+							state = 26
+							state = 31
+							state = 32
+							state = 33
+							state = 735
+							state = 851
+						}
+					}
+					remove_core_of = event_target:vichy_france
+				}
 				every_state = { #start resistance regardless of cores
 					limit = {
 						is_core_of = FRA
+						NOT = { # zone libre stays Vichy core land
+							state = 1
+							state = 20
+							state = 21
+							state = 22
+							state = 25
+							state = 26
+							state = 31
+							state = 32
+							state = 33
+							state = 735
+							state = 851
+						}
 					}
 					force_enable_resistance = {
 						occupier = PREV
@@ -491,7 +523,7 @@ country_event = {
 							}
 						} #failsafe for weird shit (tm)
 					}
-					add_core_of = PREV
+					add_core_of = event_target:vichy_france
 					event_target:vichy_france = { transfer_state = PREV }
 				}
 				310 = {
@@ -502,17 +534,7 @@ country_event = {
 					transfer_state_to = event_target:vichy_france
 					set_demilitarized_zone = yes
 				}
-				every_state = { #set up cores for French cores
-					limit = {
-						is_core_of = FRA
-						NOT = {
-							is_controlled_by = event_target:vichy_france
-						}
-						NOT = { state = 730 }
-					}
-					add_core_of = PREV
-				}
-				if = { 
+				if = {
 					limit = { ITA = { has_war_with = FRA } }
 					every_owned_state = {
 						limit = {
