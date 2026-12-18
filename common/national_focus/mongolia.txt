@@ -840,8 +840,9 @@ focus_tree = {
 
 		available_if_capitulated = yes
 		available = {
-			has_completed_focus = MON_secure_genghis_khans_relics 
+			has_completed_focus = MON_secure_genghis_khans_relics
 			has_completed_focus = MON_purchase_buryatian_freedom
+			NOT = { has_country_flag = MON_CHI_jiuquan_war }
 		}
 		
 		relative_position_id = MON_the_mongol_work_ethic
@@ -876,9 +877,55 @@ focus_tree = {
 			add_state_core = 759 # Kunlun Shan
 			add_state_core = 760 # Dabancheng
 			add_state_core = 1042 # Khotan
-			unlock_decision_tooltip = MON_integrate_buryatia
-			unlock_decision_tooltip = MON_integrate_inner_mongolia
-			custom_effect_tooltip = MON_integrate_steppe_minorities_decisions_tt
+			if = {
+				limit = { controls_state = 621 }
+				add_state_core = 621 # Suiyuan
+			}
+			if = {
+				limit = { controls_state = 616 }
+				add_state_core = 616 # Ningxia
+			}
+			if = {
+				limit = { controls_state = 1040 }
+				add_state_core = 1040 # Alxa
+			}
+			if = {
+				limit = { controls_state = 756 }
+				add_state_core = 756 # Jiuquan
+			}
+			if = {
+				limit = { controls_state = 654 }
+				add_state_core = 654 # Oyrot Region
+			}
+			if = {
+				limit = { controls_state = 566 }
+				add_state_core = 566 # Irkutsk
+			}
+			if = {
+				limit = { controls_state = 564 }
+				add_state_core = 564 # Buryatia
+			}
+			if = {
+				limit = { controls_state = 563 }
+				add_state_core = 563 # Chita
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_completed_focus = MON_purchase_buryatian_freedom
+					}
+				}
+				custom_effect_tooltip = MON_integrate_steppe_minorities_jiuquan_tt
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_completed_focus = MON_secure_genghis_khans_relics
+						has_country_flag = MON_CHI_jiuquan_war
+					}
+				}
+				custom_effect_tooltip = MON_integrate_steppe_minorities_buryatia_tt
+			}
 		}
 	}
 			
@@ -2856,88 +2903,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = MON_follow_soviet_doctrine_armour
-		icon = GFX_SOV_rework53
-		x = 0
-		y = 2
-		cost = 5
-		prerequisite = { focus = MON_begin_armoured_recon_trials }
-
-		available_if_capitulated = yes
-		
-		relative_position_id = MON_begin_armoured_recon_trials
-		
-		ai_will_do = {
-			factor = 2
-		}
-
-		completion_reward = {
-			custom_effect_tooltip = MON_follow_soviet_doctrine_armour_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = armor } } } add_mastery = { amount = 250 track = armor } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = armor } } } add_mastery = { amount = 200 track = armor } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = armor } } } add_mastery = { amount = 150 track = armor } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = armor } } } add_mastery = { amount = 100 track = armor } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = armor } } } add_mastery = { amount = 50 track = armor } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = operations } } } add_mastery = { amount = 250 track = operations } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = operations } } } add_mastery = { amount = 200 track = operations } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = operations } } } add_mastery = { amount = 150 track = operations } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = operations } } } add_mastery = { amount = 100 track = operations } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = operations } } } add_mastery = { amount = 50 track = operations } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = submarines } } } add_mastery = { amount = 250 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = submarines } } } add_mastery = { amount = 200 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = submarines } } } add_mastery = { amount = 150 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = submarines } } } add_mastery = { amount = 100 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = submarines } } } add_mastery = { amount = 50 track = submarines } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = screens } } } add_mastery = { amount = 250 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = screens } } } add_mastery = { amount = 200 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = screens } } } add_mastery = { amount = 150 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = screens } } } add_mastery = { amount = 100 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = screens } } } add_mastery = { amount = 50 track = screens } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = carriers } } } add_mastery = { amount = 250 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = carriers } } } add_mastery = { amount = 200 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = carriers } } } add_mastery = { amount = 150 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = carriers } } } add_mastery = { amount = 100 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = carriers } } } add_mastery = { amount = 50 track = carriers } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = capital_ships } } } add_mastery = { amount = 250 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = capital_ships } } } add_mastery = { amount = 200 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = capital_ships } } } add_mastery = { amount = 150 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = capital_ships } } } add_mastery = { amount = 100 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = capital_ships } } } add_mastery = { amount = 50 track = capital_ships } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = fighter_aircraft } } } add_mastery = { amount = 250 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = fighter_aircraft } } } add_mastery = { amount = 200 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = fighter_aircraft } } } add_mastery = { amount = 150 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = fighter_aircraft } } } add_mastery = { amount = 100 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = fighter_aircraft } } } add_mastery = { amount = 50 track = fighter_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = strike_aircraft } } } add_mastery = { amount = 250 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = strike_aircraft } } } add_mastery = { amount = 200 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = strike_aircraft } } } add_mastery = { amount = 150 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = strike_aircraft } } } add_mastery = { amount = 100 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = strike_aircraft } } } add_mastery = { amount = 50 track = strike_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = medium_aircraft } } } add_mastery = { amount = 250 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = medium_aircraft } } } add_mastery = { amount = 200 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = medium_aircraft } } } add_mastery = { amount = 150 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = medium_aircraft } } } add_mastery = { amount = 100 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = medium_aircraft } } } add_mastery = { amount = 50 track = medium_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = heavy_aircraft } } } add_mastery = { amount = 250 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = heavy_aircraft } } } add_mastery = { amount = 200 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = heavy_aircraft } } } add_mastery = { amount = 150 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = heavy_aircraft } } } add_mastery = { amount = 100 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = heavy_aircraft } } } add_mastery = { amount = 50 track = heavy_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = special_forces_first } } } add_mastery = { amount = 250 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = special_forces_first } } } add_mastery = { amount = 200 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = special_forces_first } } } add_mastery = { amount = 150 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = special_forces_first } } } add_mastery = { amount = 100 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = special_forces_first } } } add_mastery = { amount = 50 track = special_forces_first } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = special_forces_second } } } add_mastery = { amount = 250 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = special_forces_second } } } add_mastery = { amount = 200 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = special_forces_second } } } add_mastery = { amount = 150 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = special_forces_second } } } add_mastery = { amount = 100 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = special_forces_second } } } add_mastery = { amount = 50 track = special_forces_second } }
-		}
-	}
-
-	focus = {
 		id = MON_reward_military_high_command
 		icon = GFX_SOV_rework265
 		x = -2
@@ -3243,7 +3208,7 @@ focus_tree = {
 	}
 
 	focus = {
-		id = MON_follow_soviet_doctrine_infantry
+		id = MON_follow_soviet_doctrine
 		icon = GFX_focus_PRC_army_doctrines
 		x = 0
 		y = 2
@@ -3259,7 +3224,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			custom_effect_tooltip = MON_follow_soviet_doctrine_infantry_tt
+			custom_effect_tooltip = MON_follow_soviet_doctrine_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
 			if = { limit = { SOV = { has_mastery = { amount = 500 track = infantry } } } add_mastery = { amount = 250 track = infantry } }
 			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = infantry } } } add_mastery = { amount = 200 track = infantry } }
@@ -3271,61 +3236,16 @@ focus_tree = {
 			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = combat_support } } } add_mastery = { amount = 150 track = combat_support } }
 			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = combat_support } } } add_mastery = { amount = 100 track = combat_support } }
 			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = combat_support } } } add_mastery = { amount = 50 track = combat_support } }
+			if = { limit = { SOV = { has_mastery = { amount = 500 track = armor } } } add_mastery = { amount = 250 track = armor } }
+			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = armor } } } add_mastery = { amount = 200 track = armor } }
+			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = armor } } } add_mastery = { amount = 150 track = armor } }
+			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = armor } } } add_mastery = { amount = 100 track = armor } }
+			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = armor } } } add_mastery = { amount = 50 track = armor } }
 			if = { limit = { SOV = { has_mastery = { amount = 500 track = operations } } } add_mastery = { amount = 250 track = operations } }
 			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = operations } } } add_mastery = { amount = 200 track = operations } }
 			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = operations } } } add_mastery = { amount = 150 track = operations } }
 			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = operations } } } add_mastery = { amount = 100 track = operations } }
 			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = operations } } } add_mastery = { amount = 50 track = operations } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = submarines } } } add_mastery = { amount = 250 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = submarines } } } add_mastery = { amount = 200 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = submarines } } } add_mastery = { amount = 150 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = submarines } } } add_mastery = { amount = 100 track = submarines } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = submarines } } } add_mastery = { amount = 50 track = submarines } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = screens } } } add_mastery = { amount = 250 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = screens } } } add_mastery = { amount = 200 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = screens } } } add_mastery = { amount = 150 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = screens } } } add_mastery = { amount = 100 track = screens } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = screens } } } add_mastery = { amount = 50 track = screens } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = carriers } } } add_mastery = { amount = 250 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = carriers } } } add_mastery = { amount = 200 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = carriers } } } add_mastery = { amount = 150 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = carriers } } } add_mastery = { amount = 100 track = carriers } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = carriers } } } add_mastery = { amount = 50 track = carriers } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = capital_ships } } } add_mastery = { amount = 250 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = capital_ships } } } add_mastery = { amount = 200 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = capital_ships } } } add_mastery = { amount = 150 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = capital_ships } } } add_mastery = { amount = 100 track = capital_ships } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = capital_ships } } } add_mastery = { amount = 50 track = capital_ships } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = fighter_aircraft } } } add_mastery = { amount = 250 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = fighter_aircraft } } } add_mastery = { amount = 200 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = fighter_aircraft } } } add_mastery = { amount = 150 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = fighter_aircraft } } } add_mastery = { amount = 100 track = fighter_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = fighter_aircraft } } } add_mastery = { amount = 50 track = fighter_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = strike_aircraft } } } add_mastery = { amount = 250 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = strike_aircraft } } } add_mastery = { amount = 200 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = strike_aircraft } } } add_mastery = { amount = 150 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = strike_aircraft } } } add_mastery = { amount = 100 track = strike_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = strike_aircraft } } } add_mastery = { amount = 50 track = strike_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = medium_aircraft } } } add_mastery = { amount = 250 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = medium_aircraft } } } add_mastery = { amount = 200 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = medium_aircraft } } } add_mastery = { amount = 150 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = medium_aircraft } } } add_mastery = { amount = 100 track = medium_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = medium_aircraft } } } add_mastery = { amount = 50 track = medium_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = heavy_aircraft } } } add_mastery = { amount = 250 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = heavy_aircraft } } } add_mastery = { amount = 200 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = heavy_aircraft } } } add_mastery = { amount = 150 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = heavy_aircraft } } } add_mastery = { amount = 100 track = heavy_aircraft } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = heavy_aircraft } } } add_mastery = { amount = 50 track = heavy_aircraft } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = special_forces_first } } } add_mastery = { amount = 250 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = special_forces_first } } } add_mastery = { amount = 200 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = special_forces_first } } } add_mastery = { amount = 150 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = special_forces_first } } } add_mastery = { amount = 100 track = special_forces_first } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = special_forces_first } } } add_mastery = { amount = 50 track = special_forces_first } }
-			if = { limit = { SOV = { has_mastery = { amount = 500 track = special_forces_second } } } add_mastery = { amount = 250 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 400 track = special_forces_second } } } add_mastery = { amount = 200 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 300 track = special_forces_second } } } add_mastery = { amount = 150 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 200 track = special_forces_second } } } add_mastery = { amount = 100 track = special_forces_second } }
-			else_if = { limit = { SOV = { has_mastery = { amount = 100 track = special_forces_second } } } add_mastery = { amount = 50 track = special_forces_second } }
 		}
 	}
 
@@ -3335,11 +3255,11 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 5
-		prerequisite = { focus = MON_follow_soviet_doctrine_infantry }
+		prerequisite = { focus = MON_follow_soviet_doctrine }
 
 		available_if_capitulated = yes
 		
-		relative_position_id = MON_follow_soviet_doctrine_infantry
+		relative_position_id = MON_follow_soviet_doctrine
 		
 		ai_will_do = {
 			factor = 2
