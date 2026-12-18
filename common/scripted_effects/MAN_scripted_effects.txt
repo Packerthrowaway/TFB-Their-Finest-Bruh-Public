@@ -108,3 +108,127 @@ MAN_add_or_modify_state_shintoism = {
 		custom_effect_tooltip = MAN_modify_state_shinotism_modifier_tt
 	}
 }
+
+# Japanese Puppet idea levels. Scope: Manchukuo
+
+MAN_japanese_puppet_to_subject = {
+	if = {
+		limit = { has_idea = MAN_japanese_puppet }
+		swap_ideas = {
+			remove_idea = MAN_japanese_puppet
+			add_idea = MAN_japanese_puppet_subject
+		}
+	}
+	else_if = {
+		limit = { has_idea = MAN_japanese_puppet_associate }
+		swap_ideas = {
+			remove_idea = MAN_japanese_puppet_associate
+			add_idea = MAN_japanese_puppet_subject
+		}
+		if = {
+			limit = { has_cosmetic_tag = MAN_manchukuo_associate }
+			set_cosmetic_tag = MAN_manchukuo
+		}
+	}
+}
+
+MAN_japanese_puppet_to_associate = {
+	if = {
+		limit = { has_idea = MAN_japanese_puppet }
+		swap_ideas = {
+			remove_idea = MAN_japanese_puppet
+			add_idea = MAN_japanese_puppet_associate
+		}
+	}
+	else_if = {
+		limit = { has_idea = MAN_japanese_puppet_subject }
+		swap_ideas = {
+			remove_idea = MAN_japanese_puppet_subject
+			add_idea = MAN_japanese_puppet_associate
+		}
+	}
+	if = {
+		limit = { has_cosmetic_tag = MAN_manchukuo }
+		set_cosmetic_tag = MAN_manchukuo_associate
+	}
+}
+
+# Becoming a subject forces Japan's ideology, so party support is saved and restored
+MAN_become_japanese_puppet = {
+	hidden_effect = {
+		set_variable = { MAN_communism_support_before_puppet = party_popularity_100@communism }
+		set_variable = { MAN_democratic_support_before_puppet = party_popularity_100@democratic }
+		set_variable = { MAN_fascism_support_before_puppet = party_popularity_100@fascism }
+		set_variable = { MAN_neutrality_support_before_puppet = party_popularity_100@neutrality }
+		if = {
+			limit = { has_government = fascism }
+			set_country_flag = MAN_ruling_party_before_puppet_fascism
+		}
+		else_if = {
+			limit = { has_government = neutrality }
+			set_country_flag = MAN_ruling_party_before_puppet_neutrality
+		}
+		else_if = {
+			limit = { has_government = democratic }
+			set_country_flag = MAN_ruling_party_before_puppet_democratic
+		}
+		else = {
+			set_country_flag = MAN_ruling_party_before_puppet_communism
+		}
+	}
+	if = {
+		limit = { has_idea = MAN_japanese_puppet_associate }
+		JAP = { set_autonomy = { target = MAN autonomy_state = autonomy_wtt_imperial_associate } }
+	}
+	else_if = {
+		limit = { has_idea = MAN_japanese_puppet_subject }
+		JAP = { set_autonomy = { target = MAN autonomy_state = autonomy_wtt_imperial_subject } }
+	}
+	else_if = {
+		limit = { has_idea = MAN_japanese_puppet }
+		JAP = { set_autonomy = { target = MAN autonomy_state = autonomy_wtt_imperial_protectorate } }
+	}
+	hidden_effect = {
+		remove_ideas = { MAN_japanese_puppet MAN_japanese_puppet_subject MAN_japanese_puppet_associate }
+		if = {
+			limit = {
+				OR = {
+					has_cosmetic_tag = MAN_manchukuo
+					has_cosmetic_tag = MAN_manchukuo_associate
+				}
+			}
+			drop_cosmetic_tag = yes
+		}
+
+		set_popularities = {
+			communism = MAN_communism_support_before_puppet
+			democratic = MAN_democratic_support_before_puppet
+			fascism = MAN_fascism_support_before_puppet
+			neutrality = MAN_neutrality_support_before_puppet
+		}
+		if = {
+			limit = { has_country_flag = MAN_ruling_party_before_puppet_fascism }
+			set_politics = { ruling_party = fascism }
+		}
+		else_if = {
+			limit = { has_country_flag = MAN_ruling_party_before_puppet_neutrality }
+			set_politics = { ruling_party = neutrality }
+		}
+		else_if = {
+			limit = { has_country_flag = MAN_ruling_party_before_puppet_democratic }
+			set_politics = { ruling_party = democratic }
+		}
+		else_if = {
+			limit = { has_country_flag = MAN_ruling_party_before_puppet_communism }
+			set_politics = { ruling_party = communism }
+		}
+		clear_variable = MAN_communism_support_before_puppet
+		clear_variable = MAN_democratic_support_before_puppet
+		clear_variable = MAN_fascism_support_before_puppet
+		clear_variable = MAN_neutrality_support_before_puppet
+		clr_country_flag = MAN_ruling_party_before_puppet_fascism
+		clr_country_flag = MAN_ruling_party_before_puppet_neutrality
+		clr_country_flag = MAN_ruling_party_before_puppet_democratic
+		clr_country_flag = MAN_ruling_party_before_puppet_communism
+	}
+}

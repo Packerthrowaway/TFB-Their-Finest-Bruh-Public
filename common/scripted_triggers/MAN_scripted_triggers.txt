@@ -36,3 +36,20 @@ MAN_tank_seller_for_subsidy = {
 		}
 	}
 }
+
+# Manchukuo has one of the Japanese Puppet ideas (any autonomy level)
+MAN_has_japanese_puppet_idea = {
+	OR = {
+		has_idea = MAN_japanese_puppet
+		has_idea = MAN_japanese_puppet_subject
+		has_idea = MAN_japanese_puppet_associate
+	}
+}
+
+# Japanese subject, or Manchukuo with a Japanese Puppet idea
+is_subject_of_JAP_or_japanese_puppet = {
+	OR = {
+		is_subject_of = JAP
+		MAN_has_japanese_puppet_idea = yes
+	}
+}

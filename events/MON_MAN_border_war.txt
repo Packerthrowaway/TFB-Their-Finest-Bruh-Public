@@ -1,0 +1,128 @@
+###########################
+# Manchukuo-Mongolia border war
+###########################
+
+add_namespace = mon_man_border_war
+
+# Manchukuo: Mongolia crosses the border
+country_event = {
+	id = mon_man_border_war.1
+	title = mon_man_border_war.1.t
+	desc = mon_man_border_war.1.d
+	picture = GFX_report_event_japan_army_mountainside
+
+	is_triggered_only = yes
+
+	option = {
+		name = mon_man_border_war.1.a
+		custom_effect_tooltip = MON_MAN_border_war_goals_tt
+	}
+}
+
+# Both sides: the war is over
+country_event = {
+	id = mon_man_border_war.2
+	title = {
+		text = mon_man_border_war.2.t_victory
+		trigger = {
+			OR = {
+				AND = { tag = MON has_global_flag = MON_MAN_border_war_result_MON }
+				AND = { tag = MAN has_global_flag = MON_MAN_border_war_result_MAN }
+			}
+		}
+	}
+	title = {
+		text = mon_man_border_war.2.t_defeat
+		trigger = {
+			OR = {
+				AND = { tag = MON has_global_flag = MON_MAN_border_war_result_MAN }
+				AND = { tag = MAN has_global_flag = MON_MAN_border_war_result_MON }
+			}
+		}
+	}
+	title = {
+		text = mon_man_border_war.2.t_stalemate
+		trigger = { has_global_flag = MON_MAN_border_war_result_tie }
+	}
+	desc = {
+		text = mon_man_border_war.2.d_MON_victory
+		trigger = { tag = MON has_global_flag = MON_MAN_border_war_result_MON }
+	}
+	desc = {
+		text = mon_man_border_war.2.d_MON_defeat
+		trigger = { tag = MON has_global_flag = MON_MAN_border_war_result_MAN }
+	}
+	desc = {
+		text = mon_man_border_war.2.d_MON_stalemate
+		trigger = { tag = MON has_global_flag = MON_MAN_border_war_result_tie }
+	}
+	desc = {
+		text = mon_man_border_war.2.d_MAN_victory
+		trigger = { tag = MAN has_global_flag = MON_MAN_border_war_result_MAN }
+	}
+	desc = {
+		text = mon_man_border_war.2.d_MAN_defeat
+		trigger = { tag = MAN has_global_flag = MON_MAN_border_war_result_MON }
+	}
+	desc = {
+		text = mon_man_border_war.2.d_MAN_stalemate
+		trigger = { tag = MAN has_global_flag = MON_MAN_border_war_result_tie }
+	}
+	picture = GFX_report_event_japanese_chinese_surrender
+
+	is_triggered_only = yes
+
+	# Mongolia won
+	option = {
+		name = mon_man_border_war.2.a
+		trigger = {
+			tag = MON
+			has_global_flag = MON_MAN_border_war_result_MON
+		}
+		custom_effect_tooltip = MON_border_war_blucher_path_open_tt
+	}
+	option = {
+		name = mon_man_border_war.2.b
+		trigger = {
+			tag = MAN
+			has_global_flag = MON_MAN_border_war_result_MON
+		}
+	}
+
+	# Manchukuo won
+	option = {
+		name = mon_man_border_war.2.c
+		trigger = {
+			tag = MON
+			has_global_flag = MON_MAN_border_war_result_MAN
+		}
+		custom_effect_tooltip = MON_border_war_blucher_path_closed_tt
+	}
+	option = {
+		name = mon_man_border_war.2.e
+		trigger = {
+			tag = MAN
+			has_global_flag = MON_MAN_border_war_result_MAN
+		}
+		MAN_low_legitimacy_level_down = yes
+		MAN_border_war_kwantung_reinforcements = yes
+	}
+
+	# Tie
+	option = {
+		name = mon_man_border_war.2.f
+		trigger = {
+			tag = MON
+			has_global_flag = MON_MAN_border_war_result_tie
+		}
+		custom_effect_tooltip = MON_border_war_blucher_path_open_tt
+	}
+	option = {
+		name = mon_man_border_war.2.g
+		trigger = {
+			tag = MAN
+			has_global_flag = MON_MAN_border_war_result_tie
+		}
+		MAN_low_legitimacy_level_down = yes
+	}
+}

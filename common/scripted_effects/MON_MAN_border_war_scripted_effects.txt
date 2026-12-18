@@ -1,0 +1,320 @@
+# Scope: Mongolia
+MON_MAN_start_border_war = {
+	custom_effect_tooltip = MON_MAN_start_border_war_tt
+	set_global_flag = MON_MAN_border_war_started
+	set_country_flag = MON_MAN_border_war
+
+	hidden_effect = {
+		# Guarantees would pull the guarantor into the war
+		every_country = {
+			limit = { has_guaranteed = MON }
+			add_to_array = { array = MON.MON_MAN_border_war_guarantors value = THIS }
+			diplomatic_relation = { country = MON relation = guarantee active = no }
+		}
+		every_country = {
+			limit = { has_guaranteed = MAN }
+			add_to_array = { array = MAN.MON_MAN_border_war_guarantors value = THIS }
+			diplomatic_relation = { country = MAN relation = guarantee active = no }
+		}
+	}
+
+	hidden_effect = {
+		remove_ideas = MON_MAN_border_tensions_idea
+		MAN = { remove_ideas = MON_MAN_border_tensions_idea }
+	}
+	hidden_effect = {
+		add_ideas = MON_MAN_border_war_idea
+		MAN = { add_ideas = MON_MAN_border_war_idea }
+	}
+
+	custom_effect_tooltip = MON_MAN_border_war_militia_tt
+	hidden_effect = {
+		MON_MAN_border_war_spawn_militia = yes
+		MAN = { MON_MAN_border_war_spawn_militia = yes }
+	}
+
+	declare_war_on = {
+		target = MAN
+		type = annex_everything
+	}
+
+	hidden_effect = {
+		activate_mission = MON_MAN_border_war_mission
+		MAN = {
+			activate_mission = MON_MAN_border_war_mission
+			country_event = { id = mon_man_border_war.1 hours = 1 }
+		}
+	}
+}
+
+# Incursion bypassed: counts as a Mongolian loss. Scope: Mongolia
+MON_MAN_border_war_forfeit = {
+	custom_effect_tooltip = MON_MAN_border_war_forfeit_tt
+	hidden_effect = {
+		set_global_flag = MON_MAN_border_war_result_MAN
+		set_country_flag = MON_lost_border_war
+		remove_ideas = MON_MAN_border_tensions_idea
+		if = {
+			limit = { country_exists = MAN }
+			MAN = {
+				remove_ideas = MON_MAN_border_tensions_idea
+				MAN_low_legitimacy_level_down = yes
+				MAN_border_war_kwantung_reinforcements = yes
+				if = {
+					limit = { MAN_has_japanese_puppet_idea = yes }
+					MAN_become_japanese_puppet = yes
+				}
+			}
+		}
+	}
+}
+
+# Lifts the pre-war market block once the war can't start. Scope: Mongolia or Manchukuo
+MON_MAN_border_tensions_monthly = {
+	if = {
+		limit = {
+			has_idea = MON_MAN_border_tensions_idea
+			NOT = { has_global_flag = MON_MAN_border_war_started }
+			OR = {
+				date > 1937.5.1
+				NOT = { country_exists = MON }
+				NOT = { country_exists = MAN }
+				MAN = { MAN_has_japanese_puppet_idea = no }
+			}
+		}
+		remove_ideas = MON_MAN_border_tensions_idea
+	}
+}
+
+# Scope: Mongolia or Manchukuo
+MON_MAN_border_war_spawn_militia = {
+	division_template = {
+		name = "Border War Militia"
+		is_locked = yes
+		regiments = {
+			militia = { x = 0 y = 0 }
+			militia = { x = 0 y = 1 }
+			militia = { x = 0 y = 2 }
+			militia = { x = 0 y = 3 }
+			militia = { x = 0 y = 4 }
+		}
+	}
+	if = {
+		limit = { tag = MON }
+		# Gobi's 4655 only touches Manchukuo through impassable edges, so Sainshand gets its division
+		819 = { create_unit = { division = "name = \"1. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 1743 } }
+		819 = { create_unit = { division = "name = \"2. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 1743 } }
+		819 = { create_unit = { division = "name = \"3. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 4792 } }
+		819 = { create_unit = { division = "name = \"4. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 12557 } }
+		819 = { create_unit = { division = "name = \"5. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 12629 } }
+		819 = { create_unit = { division = "name = \"6. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 4873 } }
+		817 = { create_unit = { division = "name = \"7. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 10575 } }
+		817 = { create_unit = { division = "name = \"8. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MON prioritize_location = 12612 } }
+	}
+	else = {
+		# 8 of Manchukuo's 12 provinces on the Mongolian border, from Hulunbuir down to Xilingol
+		761 = { create_unit = { division = "name = \"1. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 10638 } }
+		761 = { create_unit = { division = "name = \"2. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 4745 } }
+		761 = { create_unit = { division = "name = \"3. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 12690 } }
+		714 = { create_unit = { division = "name = \"4. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 1502 } }
+		612 = { create_unit = { division = "name = \"5. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 1871 } }
+		612 = { create_unit = { division = "name = \"6. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 4222 } }
+		612 = { create_unit = { division = "name = \"7. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 1796 } }
+		612 = { create_unit = { division = "name = \"8. Border Militia\" division_template = \"Border War Militia\" start_experience_factor = 0 start_equipment_factor = 1" owner = MAN prioritize_location = 1551 } }
+	}
+}
+
+# Once a day while the war runs. Scope: Mongolia
+MON_MAN_border_war_daily = {
+	# Mongolia holding Hailar and Xilinhot
+	if = {
+		limit = {
+			controls_province = 13150
+			controls_province = 10372
+			NOT = { has_country_flag = MON_MAN_border_war_holds_targets }
+		}
+		set_country_flag = MON_MAN_border_war_holds_targets
+		activate_mission = MON_MAN_border_war_victory_mission
+		MAN = { activate_mission = MON_MAN_border_war_defeat_mission }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = MON_MAN_border_war_holds_targets
+			NOT = {
+				AND = {
+					controls_province = 13150
+					controls_province = 10372
+				}
+			}
+		}
+		clr_country_flag = MON_MAN_border_war_holds_targets
+	}
+	# Manchukuo holding Bayan Tumen and Sainshand
+	MAN = {
+		if = {
+			limit = {
+				controls_province = 12557
+				controls_province = 12612
+				NOT = { has_country_flag = MON_MAN_border_war_holds_targets }
+			}
+			set_country_flag = MON_MAN_border_war_holds_targets
+			activate_mission = MON_MAN_border_war_victory_mission
+			MON = { activate_mission = MON_MAN_border_war_defeat_mission }
+		}
+		else_if = {
+			limit = {
+				has_country_flag = MON_MAN_border_war_holds_targets
+				NOT = {
+					AND = {
+						controls_province = 12557
+						controls_province = 12612
+					}
+				}
+			}
+			clr_country_flag = MON_MAN_border_war_holds_targets
+		}
+	}
+
+	# Holding the targets 30 days, or pushing past the limited-war surrender threshold, wins
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = { flag = MON_MAN_border_war_holds_targets days > 29 }
+				MAN = { surrender_progress > var:global.limited_war_surrender_threshold }
+				MAN = { has_capitulated = yes }
+			}
+		}
+		set_global_flag = MON_MAN_border_war_result_MON
+		MON_MAN_end_border_war = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				MAN = { has_country_flag = { flag = MON_MAN_border_war_holds_targets days > 29 } }
+				surrender_progress > var:global.limited_war_surrender_threshold
+				has_capitulated = yes
+			}
+		}
+		set_global_flag = MON_MAN_border_war_result_MAN
+		MON_MAN_end_border_war = yes
+	}
+	# Fallback for the mission timing out
+	else_if = {
+		limit = { has_country_flag = { flag = MON_MAN_border_war days > 180 } }
+		MON_MAN_border_war_time_up = yes
+	}
+	else_if = {
+		limit = { NOT = { has_war_with = MAN } } # ended some other way
+		set_global_flag = MON_MAN_border_war_result_tie
+		MON_MAN_end_border_war = yes
+	}
+}
+
+# Scope: Mongolia
+MON_MAN_border_war_time_up = {
+	if = {
+		limit = { has_country_flag = MON_MAN_border_war_holds_targets }
+		set_global_flag = MON_MAN_border_war_result_MON
+	}
+	else_if = {
+		limit = { MAN = { has_country_flag = MON_MAN_border_war_holds_targets } }
+		set_global_flag = MON_MAN_border_war_result_MAN
+	}
+	else = {
+		set_global_flag = MON_MAN_border_war_result_tie
+	}
+	MON_MAN_end_border_war = yes
+}
+
+# Ends the war with the result already set as a global flag. Scope: any
+MON_MAN_end_border_war = {
+	if = {
+		limit = {
+			has_global_flag = MON_MAN_border_war_result_MAN
+			MAN = { has_war_with = MON }
+		}
+		MAN = { white_peace = { tag = MON } } # the winner is ROOT in white_peace
+	}
+	else_if = {
+		limit = { MON = { has_war_with = MAN } }
+		MON = { white_peace = { tag = MAN } }
+	}
+	MON = {
+		clr_country_flag = MON_MAN_border_war
+		clr_country_flag = MON_MAN_border_war_holds_targets
+		remove_ideas = MON_MAN_border_war_idea
+		delete_unit_template_and_units = { division_template = "Border War Militia" }
+		if = {
+			limit = { has_global_flag = MON_MAN_border_war_result_MAN }
+			set_country_flag = MON_lost_border_war
+		}
+		MON_MAN_border_war_restore_guarantees = yes
+	}
+	MAN = {
+		clr_country_flag = MON_MAN_border_war_holds_targets
+		remove_ideas = MON_MAN_border_war_idea
+		delete_unit_template_and_units = { division_template = "Border War Militia" }
+		MON_MAN_border_war_restore_guarantees = yes
+		MAN_become_japanese_puppet = yes
+	}
+	MON = { country_event = { id = mon_man_border_war.2 hours = 1 } }
+	MAN = { country_event = { id = mon_man_border_war.2 hours = 1 } }
+}
+
+# Scope: Mongolia or Manchukuo
+MON_MAN_border_war_restore_guarantees = {
+	for_each_scope_loop = {
+		array = MON_MAN_border_war_guarantors
+		if = {
+			limit = {
+				exists = yes
+				NOT = { has_war_with = PREV }
+			}
+			diplomatic_relation = { country = PREV relation = guarantee active = yes }
+		}
+	}
+	clear_array = MON_MAN_border_war_guarantors
+}
+
+# Scope: Manchukuo
+MAN_border_war_kwantung_reinforcements = {
+	division_template = {
+		name = "Kwantung Light Tank Division"
+		regiments = {
+			light_armor = { x = 0 y = 0 }
+			light_armor = { x = 0 y = 1 }
+			light_armor = { x = 0 y = 2 }
+			light_armor = { x = 0 y = 3 }
+			motorized = { x = 1 y = 0 }
+			motorized = { x = 1 y = 1 }
+			motorized = { x = 1 y = 2 }
+			motorized = { x = 1 y = 3 }
+		}
+	}
+	division_template = {
+		name = "Kwantung Infantry Division" # 20 combat width
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+			artillery_brigade = { x = 2 y = 0 }
+			artillery_brigade = { x = 2 y = 1 }
+		}
+		support = {
+			engineer = { x = 0 y = 0 }
+			recon = { x = 0 y = 1 }
+		}
+	}
+	# Manchukuo can't build tanks
+	add_equipment_to_stockpile = { type = jap_light_tank_chassis_t95 amount = 160 producer = JAP variant_name = "Type 95 Ha-Go" }
+	capital_scope = { create_unit = { division = "name = \"Kwantung Light Tank Division\" division_template = \"Kwantung Light Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = MAN } }
+	capital_scope = { create_unit = { division = "name = \"1. Kwantung Infantry Division\" division_template = \"Kwantung Infantry Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = MAN } }
+	capital_scope = { create_unit = { division = "name = \"2. Kwantung Infantry Division\" division_template = \"Kwantung Infantry Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = MAN } }
+	capital_scope = { create_unit = { division = "name = \"3. Kwantung Infantry Division\" division_template = \"Kwantung Infantry Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = MAN } }
+}

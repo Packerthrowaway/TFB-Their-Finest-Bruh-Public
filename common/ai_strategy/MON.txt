@@ -14,3 +14,128 @@ MON_prio_military_factories = {
 		value = 500
 	}
 }
+
+# Border war build-up
+MON_prepare_border_war = {
+	allowed = { original_tag = MON }
+	enable = {
+		NOT = { has_global_flag = MON_MAN_border_war_started }
+		date < 1937.5.1
+		MAN = {
+			exists = yes
+			NOT = { is_subject_of = JAP }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = prepare_for_war
+		id = MAN
+		value = 200
+	}
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 1.0
+		states = {
+			819 # Dornod
+			817 # Gobi
+		}
+		area = asia
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = yes
+	}
+}
+
+# Border war front
+MON_fight_border_war = {
+	allowed = { original_tag = MON }
+	enable = {
+		has_country_flag = MON_MAN_border_war
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = MAN
+		value = 300
+	}
+	ai_strategy = {
+		type = front_control
+		tag = MAN
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 761 # Hulunbuir, Hailar
+		state = 612 # Xilingol, Xilinhot
+		value = 200
+	}
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 1.0
+		states = {
+			819 # Dornod
+			817 # Gobi
+		}
+		area = asia
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = yes
+	}
+}
+
+# Once one town is held, push only for the other
+MON_border_war_take_hailar = {
+	allowed = { original_tag = MON }
+	enable = {
+		has_country_flag = MON_MAN_border_war
+		controls_province = 10372 # Xilinhot
+		NOT = { controls_province = 13150 } # Hailar
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 761 # Hulunbuir
+		value = 300
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 761 # Hulunbuir
+		value = 500
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = { NOT = { state = 761 } }
+		value = -100
+	}
+}
+
+MON_border_war_take_xilinhot = {
+	allowed = { original_tag = MON }
+	enable = {
+		has_country_flag = MON_MAN_border_war
+		controls_province = 13150 # Hailar
+		NOT = { controls_province = 10372 } # Xilinhot
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 612 # Xilingol
+		value = 300
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 612 # Xilingol
+		value = 500
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = { NOT = { state = 612 } }
+		value = -100
+	}
+}

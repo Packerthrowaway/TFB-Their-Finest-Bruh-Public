@@ -1008,7 +1008,7 @@ foreign_politics = {
 								OR = {
 									tag = JAP
 									AND = {
-										is_subject_of = JAP
+										is_subject_of_JAP_or_japanese_puppet = yes
 										OR = {
 											#tag = MEN
 											tag = MAN
@@ -1023,7 +1023,7 @@ foreign_politics = {
 					OR = {
 						exists = no
 						NOT = {
-							is_subject_of = JAP
+							is_subject_of_JAP_or_japanese_puppet = yes
 						}
 						has_capitulated = yes
 					}
@@ -1120,7 +1120,7 @@ foreign_politics = {
 								OR = {
 									tag = JAP
 									AND = {
-										is_subject_of = JAP
+										is_subject_of_JAP_or_japanese_puppet = yes
 										#tag = MEN
 									}
 								}
@@ -2990,6 +2990,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -2998,6 +2999,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3006,6 +3008,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3014,6 +3017,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3022,6 +3026,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3030,6 +3035,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3038,6 +3044,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3046,6 +3053,7 @@ JAP_colonial_independence = {
 				owner = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3059,6 +3067,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3068,6 +3077,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3077,6 +3087,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3086,6 +3097,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3095,6 +3107,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3104,6 +3117,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3113,6 +3127,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3122,6 +3137,7 @@ JAP_colonial_independence = {
 				CONTROLLER = {
 					OR = {
 						is_puppet_of = JAP
+						MAN_has_japanese_puppet_idea = yes
 						original_tag = JAP
 					}
 				}
@@ -3898,7 +3914,7 @@ operations = {
 				OR = {
 					is_fully_controlled_by = ROOT
 					CONTROLLER = {
-						is_subject_of = ROOT
+						OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 					}
 					CONTROLLER = {
 						is_in_faction_with = ROOT
@@ -4325,7 +4341,8 @@ operations = {
 					is_subject = no
 				}
 				AND = {
-					any_subject_country = {
+					any_country = {
+						OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 						owns_state = 761
 					}
 				}
@@ -4393,7 +4410,8 @@ operations = {
 					is_subject = no
 				}
 				AND = {
-					any_subject_country = {
+					any_country = {
+						OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 						761 = {
 							is_owned_and_controlled_by = PREV
 						}
@@ -4510,6 +4528,7 @@ operations = {
 						}
 						MAN = {
 							is_subject = no
+							NOT = { MAN_has_japanese_puppet_idea = yes }
 						}
 					}
 					remove_targeted_decision = { target = MAN decision = JAP_tauran_border_conflict_warning_MON }
@@ -4644,7 +4663,7 @@ operations = {
 				OR = {
 					is_fully_controlled_by = ROOT
 					CONTROLLER = {
-						is_subject_of = ROOT
+						OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 					}
 					CONTROLLER = {
 						is_in_faction_with = ROOT
@@ -9556,7 +9575,8 @@ JAP_the_propaganda_department_decisions = {
 		
 		visible = {
 			has_completed_focus = JAP_formalize_the_tonarigumi
-			any_subject_country = {
+			any_country = {
+				OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 				NOT = {
 					has_idea = JAP_subject_tonarigumi_idea
 				}
@@ -9572,7 +9592,7 @@ JAP_the_propaganda_department_decisions = {
 	    
 	    target_trigger = {
 	        FROM = {
-	        	is_subject_of = ROOT
+	        	OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 	        	NOT = {
 	        		has_idea = JAP_subject_tonarigumi_idea
 	        	}
@@ -9602,7 +9622,7 @@ JAP_the_propaganda_department_decisions = {
 
 		cancel_trigger = {
 			FROM = {
-				NOT = { is_subject_of = ROOT }
+				NOT = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 			}
 		}
 
@@ -9703,6 +9723,7 @@ JAP_the_propaganda_department_decisions = {
 	        	NOT = {
 	        		has_war_with = ROOT
 	        		is_subject_of = ROOT
+	        		MAN_has_japanese_puppet_idea = yes
 	        	}
 	        	NOT = {
 	        		has_country_flag = JAP_has_already_attempted_to_influence_this_nation_flag
@@ -9755,6 +9776,7 @@ JAP_the_propaganda_department_decisions = {
 				OR = {
 					exists = no
 					is_subject_of = ROOT
+					MAN_has_japanese_puppet_idea = yes
 					has_war_with = ROOT
 				}
 			}
@@ -9800,6 +9822,7 @@ JAP_the_propaganda_department_decisions = {
 	        	NOT = {
 	        		has_war_with = ROOT
 	        		is_subject_of = ROOT
+	        		MAN_has_japanese_puppet_idea = yes
 	        	}
 	        	has_country_flag = JAP_country_that_accepted_japanese_influence_flag
 	        }
@@ -10442,7 +10465,8 @@ JAP_the_propaganda_department_decisions = {
 						}
 					}
 				}
-				any_subject_country = {
+				any_country = {
+					OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 					any_controlled_state = {
 						any_neighbor_state = {
 							controller = {
@@ -11390,6 +11414,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 									OR = {
 										original_tag = ROOT
 										is_subject_of = ROOT
+										MAN_has_japanese_puppet_idea = yes
 									}
 								}
 							}
@@ -11492,6 +11517,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 									OR = {
 										original_tag = ROOT
 										is_subject_of = ROOT
+										MAN_has_japanese_puppet_idea = yes
 									}
 								}
 							}
@@ -11508,6 +11534,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 								OR = {
 									original_tag = ROOT
 									is_subject_of = ROOT
+									MAN_has_japanese_puppet_idea = yes
 								}
 							}
 						}

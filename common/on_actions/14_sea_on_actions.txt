@@ -141,23 +141,7 @@ on_actions = {
 			
 		}
 
-		#MONGOLIA - Launch event that will lead to the Tauran incident and the border war against Manchukuo 
-		effect = {
-			
-			IF = {
-				limit = {
-					date < "1936.2.2"
-				}
-				MON = {
-					# Our Troops Move on Tauran 
-					country_event = {
-						id = SEA_border_incidents_events.1
-						days = 61 
-					}	
-				}
-			}
-			
-		}
+		# TFB: replaced by MON_launch_an_incursion_into_manchuria
 
 		#KOREA/JAPAN - Set up the resistance DMs 
 		effect = {
@@ -271,16 +255,6 @@ on_actions = {
 					add_to_array = { global.great_wall_state = THIS }
 					set_state_flag = CHI_great_wall_raidable
 				}
-				621 = { # Suiyuan
-					add_province_modifier = {
-						static_modifiers = { the_great_wall }
-						province = {
-							id = 7158
-						}
-					}
-					add_to_array = { global.great_wall_state = THIS }
-					set_state_flag = CHI_great_wall_raidable
-				}
 				615 = { # Shanxi
 					add_province_modifier = {
 						static_modifiers = { the_great_wall }
@@ -291,6 +265,7 @@ on_actions = {
 							id = 1203
 							id = 4469
 							id = 12300
+							id = 7158
 						}
 					}
 					add_to_array = { global.great_wall_state = THIS }

@@ -2,6 +2,8 @@
 
 oob = "MON_1936"
 
+set_research_slots = 3
+
 # Starting tech
 set_technology = {
 	infantry_weapons = 1
@@ -16,8 +18,12 @@ set_technology = {
 
 add_ideas = {
 	limited_conscription
-	MON_collectivisation_1
-	MON_nomad_1
+	low_economic_mobilisation
+	#MON_collectivisation_1
+	MON_nomadic_society_support_equipment # hidden, shown in the Nomadic Society modifier
+	MON_aftermath_of_1935
+	MON_spies_in_the_ranks
+	MON_MAN_border_tensions_idea # no market until the border war with Manchukuo
 	#home_of_revolution_mini
 }
 
@@ -146,8 +152,66 @@ recruit_character = MON_dashdorj
 recruit_character = MON_lee_shou_hsin
 recruit_character = MON_chimid
 recruit_character = MON_buyannmeh
-recruit_character = MON_haidav
 recruit_character = MON_dagva
 recruit_character = MON_ganbaatar
 recruit_character = MON_ulanhu
 recruit_character = MON_khan
+recruit_character = MON_andrei_getman # no role until MON_formalize_nkvd_ties
+recruit_character = MON_banzarjavyn_baasanjav
+recruit_character = MON_bat_ochiryn_eldev_ochir
+recruit_character = MON_mikhael_frinovsky
+recruit_character = MON_gelegdorjiin_demid
+recruit_character = MON_lodongiin_dandar
+recruit_character = MON_tsendiin_olzvoy
+recruit_character = MON_sonombaldzhiryn_buyannemech
+recruit_character = MON_anandyn_amar
+recruit_character = MON_haidav
+recruit_character = MON_darizavyn_losol
+recruit_character = MON_yumjaagiin_tsedenbal
+recruit_character = MON_dorjjavyn_luvsansharav
+recruit_character = MON_damdin_namcrai
+recruit_character = MON_shagdaryn_gongor
+recruit_character = MON_hamza_zaysanov
+recruit_character = MON_damchaagiin_demberel
+recruit_character = MON_peljidiin_genden
+promote_character = MON_peljidiin_genden
+
+add_dynamic_modifier = { modifier = MON_collectivization_new }
+
+set_variable = { MON_modifier_monthly_population = -0.33 }
+set_variable = { MON_modifier_conscription_factor = -0.33 }
+set_variable = { MON_modifier_consumer_goods_factor = -0.20 }
+set_variable = { MON_modifier_global_building_slots_factor = 0.0 }
+
+add_dynamic_modifier = { modifier = MON_nomadic_society }
+
+set_variable = { MON_nomad_local_building_slots_factor = -0.4 }
+set_variable = { MON_nomad_industrial_capacity_factory = -0.2 }
+set_variable = { MON_nomad_local_resources_factor = -0.2 }
+set_variable = { MON_nomad_production_speed_buildings_factor = -0.2 }
+set_variable = { MON_nomad_supply_consumption_factor = -0.1 }
+set_variable = { MON_nomad_mobilization_speed = -0.5 }
+set_variable = { MON_nomad_support_cost = -0.05 }
+
+	329 = {
+		add_dynamic_modifier = { modifier = MON_marginalized_workers }
+	}
+	618 = {
+		add_dynamic_modifier = { modifier = MON_marginalized_workers }
+	}
+	760 = {
+		add_dynamic_modifier = { modifier = MON_marginalized_workers }
+	}
+	617 = {
+		add_dynamic_modifier = { modifier = MON_marginalized_workers }
+	}
+	759 = {
+		add_dynamic_modifier = { modifier = MON_marginalized_workers }
+	}
+	1042 = {
+		add_dynamic_modifier = { modifier = MON_marginalized_workers }
+	}
+ 	619 = {
+		add_dynamic_modifier = { modifier = MON_marginalized_workers }
+	}
+ 

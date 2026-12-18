@@ -494,9 +494,9 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					MAN = { is_subject_of = ROOT }
+					MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				}
-				set_autonomy = { target = MAN autonomy_state = autonomy_free } 
+				JAP_release_MAN = yes 
 			}
 
 			# IF = {
@@ -2083,7 +2083,7 @@ focus_tree = {
 					limit = {
 						is_fully_controlled_by = MAN
 						is_owned_by = MAN
-						MAN = { is_puppet_of = JAP }
+						MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 					}
 					add_building_construction = {
 						type = infrastructure
@@ -2294,7 +2294,7 @@ focus_tree = {
 					limit = {
 						is_fully_controlled_by = MAN
 						is_owned_by = MAN
-						MAN = { is_puppet_of = JAP }
+						MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 					}
 					add_building_construction = {
 						type = air_base
@@ -2393,7 +2393,7 @@ focus_tree = {
 			IF = {
 				limit = {
 					MAN = {
-						is_subject_of = ROOT
+						is_subject_of_JAP_or_japanese_puppet = yes
 					}
 				}
 				MAN = {
@@ -2714,7 +2714,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -2733,7 +2733,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -2752,7 +2752,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -2771,7 +2771,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -3076,9 +3076,9 @@ focus_tree = {
 			effect_tooltip = {
 				if = {
 					limit = {
-						MAN = { is_subject_of = ROOT }
+						MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 					}
-					set_autonomy = { target = MAN autonomy_state = autonomy_free }
+					JAP_release_MAN = yes
 				}
 				# if = {
 				# 	limit = {
@@ -5614,7 +5614,7 @@ focus_tree = {
 		available = {
 			MAN = {
 				exists = yes
-				is_subject_of = ROOT
+				is_subject_of_JAP_or_japanese_puppet = yes
 			}
 		}
 
@@ -5671,7 +5671,7 @@ focus_tree = {
 					has_country_flag = JAP_MAN_accepted_our_proposal_for_integration
 					MAN = {
 						exists = yes
-						is_subject_of = ROOT
+						is_subject_of_JAP_or_japanese_puppet = yes
 						hidden_trigger = {
 							NOT = {
 								OR = {
@@ -5716,7 +5716,7 @@ focus_tree = {
 				limit = {
 					MAN = {
 						exists = yes
-						is_subject_of = ROOT
+						is_subject_of_JAP_or_japanese_puppet = yes
 					}
 				}
 				MAN = {
@@ -7676,8 +7676,9 @@ focus_tree = {
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 
-			every_subject_country = {
+			every_country = {
 				limit = {
+					OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 					NOT = {
 						has_idea = JAP_new_order_in_east_asia_idea
 					}
@@ -9174,8 +9175,9 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			every_subject_country = {
+			every_country = {
 				limit = {
+					OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 					NOT = {
 						has_idea = JAP_subject_tonarigumi_idea
 					}
@@ -13582,7 +13584,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -13601,7 +13603,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -13620,7 +13622,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -15737,7 +15739,7 @@ focus_tree = {
 			IF = {
 				limit = {
 					MAN = {
-						is_subject_of = ROOT
+						is_subject_of_JAP_or_japanese_puppet = yes
 					}
 				}
 				MAN = {
@@ -16360,7 +16362,8 @@ focus_tree = {
 				}
 			}
 
-			every_subject_country = {
+			every_country = {
+				limit = { OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes } }
 				every_owned_state = {
 					limit = {
 						is_fully_controlled_by = PREV
@@ -18015,12 +18018,12 @@ focus_tree = {
 			NOT = {
 				has_completed_focus = JAP_revoke_the_peace_preservation_law
 			}
-			has_subject = MAN
+			MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 		}
 
 		bypass = {
 			NOT = {
-				has_subject = MAN
+				MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 			}
 		}
 
@@ -21969,6 +21972,7 @@ focus_tree = {
 								has_war_with = ROOT
 								original_tag = ROOT
 								is_subject_of = ROOT
+								MAN_has_japanese_puppet_idea = yes
 							}
 						}
 					}
@@ -22057,7 +22061,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -22076,7 +22080,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -22095,7 +22099,7 @@ focus_tree = {
 						OR = {
 							is_fully_controlled_by = ROOT 
 							any_country = {
-								is_subject_of = ROOT
+								OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 								has_full_control_of_state = PREV
 							}
 						}
@@ -22314,6 +22318,7 @@ focus_tree = {
 								has_war_with = ROOT
 								original_tag = ROOT
 								is_subject_of = ROOT
+								MAN_has_japanese_puppet_idea = yes
 							}
 						}
 					}
@@ -22411,6 +22416,7 @@ focus_tree = {
 								has_war_with = ROOT
 								original_tag = ROOT
 								is_subject_of = ROOT
+								MAN_has_japanese_puppet_idea = yes
 							}
 						}
 					}
@@ -24172,7 +24178,7 @@ focus_tree = {
 					IF = {
 						limit = {
 							MAN = {
-								is_subject_of = ROOT
+								is_subject_of_JAP_or_japanese_puppet = yes
 								NOT = {
 									OR = {
 										has_completed_focus = MAN_assertiveness
@@ -27577,7 +27583,7 @@ focus_tree = {
 
 		available = {
 			OR = {
-				has_subject = MAN
+				MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				# has_subject = KOR
 				# has_subject = MEN
 				# has_subject = FOR
@@ -27610,8 +27616,9 @@ focus_tree = {
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 
-			every_subject_country = {
+			every_country = {
 				limit = {
+					OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 					NOT = {
 						has_idea = JAP_new_order_in_east_asia_idea
 					}
@@ -27633,15 +27640,16 @@ focus_tree = {
 			if = {
 				limit = {
 					OR = {
-						has_subject = MAN
+						MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 						# has_subject = KOR
 						# has_subject = MEN
 						# has_subject = FOR
 						# has_subject = PLU
 					}
 				}
-				random_subject_country = {
+				random_country = {
 					limit = {
+						OR = { is_subject_of = ROOT MAN_has_japanese_puppet_idea = yes }
 						OR = {
 							original_tag = MAN
 							# original_tag = KOR
@@ -27787,7 +27795,7 @@ focus_tree = {
 
 		available = {
 			OR = {
-				has_subject = MAN
+				MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				any_controlled_state = {
 					is_core_of = MAN
 					is_fully_controlled_by = ROOT
@@ -27809,7 +27817,7 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					has_subject = MAN
+					MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				}
 				MAN = {				
 					add_stability = 0.1
@@ -27840,7 +27848,7 @@ focus_tree = {
 			}
 			IF = {
 				limit = {
-					has_subject = MAN
+					MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				}
 				MAN  = {
 					every_core_state = {
@@ -27909,7 +27917,7 @@ focus_tree = {
 
 		available = {
 			OR = {
-				has_subject = MAN
+				MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				any_controlled_state = {
 					is_core_of = MAN
 				}
@@ -27929,7 +27937,7 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = {
-					has_subject = MAN
+					MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				}
 				MAN  = {
 					every_core_state = {
@@ -28064,7 +28072,7 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					has_subject = MAN
+					MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 				}
 				MAN = {
 					IF = {

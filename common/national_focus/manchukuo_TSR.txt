@@ -1663,7 +1663,7 @@
 				controls_state = 745
 			}
 			ROOT = {
-				is_subject_of = JAP
+				is_subject_of_JAP_or_japanese_puppet = yes
 			}
 		}
 
@@ -2044,7 +2044,7 @@
 		}
 
 		available = {
-			is_subject_of = JAP
+			is_subject_of_JAP_or_japanese_puppet = yes
 			NOT = { has_war_with = JAP }
 			# NOT = { has_war_with = MEN }
 			# MEN = {
@@ -2135,8 +2135,12 @@
 		}
 
 		available = {
-			is_subject_of = JAP
-			compare_autonomy_state > autonomy_wtt_imperial_protectorate			
+			is_subject_of_JAP_or_japanese_puppet = yes
+			OR = {
+				compare_autonomy_state > autonomy_wtt_imperial_protectorate
+				has_idea = MAN_japanese_puppet_subject
+				has_idea = MAN_japanese_puppet_associate
+			}			
 			MAN = { 
 				ic_ratio = {
 					tag = JAP
@@ -2152,6 +2156,7 @@
 
 		bypass = {
 			is_subject = no
+			NOT = { MAN_has_japanese_puppet_idea = yes }
 		}
 
 		cancel_if_invalid = yes
@@ -2232,7 +2237,11 @@
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			OVERLORD = { set_autonomy = { target = ROOT autonomy_state = autonomy_wtt_imperial_subject } }
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = { set_autonomy = { target = ROOT autonomy_state = autonomy_wtt_imperial_subject } }
+			}
+			else = { MAN_japanese_puppet_to_subject = yes }
 		}
 	}
 
@@ -2463,6 +2472,7 @@
 					}
 				}
 			}
+			else = { MAN_japanese_puppet_to_subject = yes }
 			hidden_effect = {
 				IF = {
 					limit = {
@@ -4231,7 +4241,7 @@
 
 			if = {
 				limit = {
-					is_subject_of = JAP
+					is_subject_of_JAP_or_japanese_puppet = yes
 				}
 				unlock_decision_tooltip = MAN_prepare_to_seize_arms
 				custom_effect_tooltip = generic_skip_one_line_tt
@@ -4312,6 +4322,7 @@
 
 		bypass = {
 			is_subject = no
+			NOT = { MAN_has_japanese_puppet_idea = yes }
 		}
 
 		cancel_if_invalid = no
@@ -4325,11 +4336,15 @@
 			hidden_effect = { set_variable = { MAN_independence_target = OVERLORD } } #We're using a variable here because the saved event target becomes invalidated deep in ScopedEventTarget
 			if = {
 				limit = {
-					is_subject = yes
+					OR = { is_subject = yes MAN_has_japanese_puppet_idea = yes }
 				}
 				add_country_leader_trait = nationalist_symbol
 			}
-			OVERLORD = { set_autonomy = { target = ROOT autonomy_state = autonomy_wtt_imperial_associate } }
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = { set_autonomy = { target = ROOT autonomy_state = autonomy_wtt_imperial_associate } }
+			}
+			else = { MAN_japanese_puppet_to_associate = yes }
 			# effect_tooltip = {		
 			# 	if = {
 			# 		limit = {
@@ -4414,6 +4429,7 @@
 					}
 					
 					is_subject = no
+					NOT = { MAN_has_japanese_puppet_idea = yes }
 				}
 				add_country_leader_trait = nationalist_symbol
 			}

@@ -1,0 +1,127 @@
+###########################
+# Mongolia-China Jiuquan border conflict
+###########################
+
+add_namespace = mon_chi_jiuquan_war
+
+# China: Mongolia attacks Jiuquan
+country_event = {
+	id = mon_chi_jiuquan_war.1
+	title = mon_chi_jiuquan_war.1.t
+	desc = mon_chi_jiuquan_war.1.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+
+	is_triggered_only = yes
+
+	option = {
+		name = mon_chi_jiuquan_war.1.a
+		custom_effect_tooltip = MON_CHI_jiuquan_war_goals_tt
+	}
+}
+
+# Both sides: Mongolia wins the border conflict
+country_event = {
+	id = mon_chi_jiuquan_war.2
+	title = {
+		text = mon_chi_jiuquan_war.t_victory
+		trigger = { tag = MON }
+	}
+	title = {
+		text = mon_chi_jiuquan_war.t_defeat
+		trigger = { tag = CHI }
+	}
+	desc = {
+		text = mon_chi_jiuquan_war.2.d_MON
+		trigger = { tag = MON }
+	}
+	desc = {
+		text = mon_chi_jiuquan_war.2.d_CHI
+		trigger = { tag = CHI }
+	}
+	picture = GFX_report_event_chinese_soldiers_mountain
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			MON = { clr_country_flag = MON_CHI_jiuquan_war }
+		}
+	}
+
+	option = {
+		name = mon_chi_jiuquan_war.2.a
+		trigger = { tag = MON }
+		MON_CHI_jiuquan_war_MON_wins = yes
+	}
+	option = {
+		name = mon_chi_jiuquan_war.2.b
+		trigger = { tag = CHI }
+		effect_tooltip = {
+			MON = { MON_CHI_jiuquan_war_MON_wins = yes }
+		}
+	}
+}
+
+# Both sides: China wins the border conflict
+country_event = {
+	id = mon_chi_jiuquan_war.3
+	title = {
+		text = mon_chi_jiuquan_war.t_victory
+		trigger = { tag = CHI }
+	}
+	title = {
+		text = mon_chi_jiuquan_war.t_defeat
+		trigger = { tag = MON }
+	}
+	desc = {
+		text = mon_chi_jiuquan_war.3.d_MON
+		trigger = { tag = MON }
+	}
+	desc = {
+		text = mon_chi_jiuquan_war.3.d_CHI
+		trigger = { tag = CHI }
+	}
+	picture = GFX_report_event_chinese_soldiers_mountain
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			MON = { clr_country_flag = MON_CHI_jiuquan_war }
+		}
+	}
+
+	option = {
+		name = mon_chi_jiuquan_war.3.a
+		trigger = { tag = MON }
+	}
+	option = {
+		name = mon_chi_jiuquan_war.3.b
+		trigger = { tag = CHI }
+	}
+}
+
+# Both sides: the border conflict was cancelled
+country_event = {
+	id = mon_chi_jiuquan_war.4
+	title = mon_chi_jiuquan_war.4.t
+	desc = mon_chi_jiuquan_war.4.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			MON = { clr_country_flag = MON_CHI_jiuquan_war }
+		}
+	}
+
+	option = {
+		name = mon_chi_jiuquan_war.4.a
+		trigger = { tag = MON }
+	}
+	option = {
+		name = mon_chi_jiuquan_war.4.b
+		trigger = { tag = CHI }
+	}
+}

@@ -824,9 +824,9 @@ JAP_trigger_democratic_civil_war = {
 	# The Colonies and Imperial Protectorates Break Ties 
 	IF = {
 		limit = {
-			MAN = { is_subject_of = ROOT }
+			MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 		}
-		set_autonomy = { target = MAN autonomy_state = autonomy_free }
+		JAP_release_MAN = yes
 		MAN = {
 			country_event = {
 				id = SEA_japan_popup_events.26
@@ -1603,9 +1603,9 @@ JAP_trigger_communist_civil_war = {
 	# The Colonies and Imperial Protectorates Break Ties 
 	IF = {
 		limit = {
-			MAN = { is_subject_of = ROOT }
+			MAN = { is_subject_of_JAP_or_japanese_puppet = yes }
 		}
-		set_autonomy = { target = MAN autonomy_state = autonomy_free }
+		JAP_release_MAN = yes
 		MAN = {
 			country_event = {
 				id = SEA_japan_popup_events.26
@@ -6715,6 +6715,39 @@ JAP_island_hopping_level_down = {
 		swap_ideas = {
 			remove_idea = JAP_island_hopping15
 			add_idea = JAP_island_hopping14
+		}
+	}
+}
+
+# Frees Manchukuo or removes its Japanese Puppet idea. Scope: Japan
+JAP_release_MAN = {
+	if = {
+		limit = { has_subject = MAN }
+		set_autonomy = { target = MAN autonomy_state = autonomy_free }
+	}
+	if = {
+		limit = { MAN = { MAN_has_japanese_puppet_idea = yes } }
+		MAN = {
+			if = {
+				limit = { has_idea = MAN_japanese_puppet }
+				remove_ideas = MAN_japanese_puppet
+			}
+			else_if = {
+				limit = { has_idea = MAN_japanese_puppet_subject }
+				remove_ideas = MAN_japanese_puppet_subject
+			}
+			else = {
+				remove_ideas = MAN_japanese_puppet_associate
+			}
+			if = {
+				limit = {
+					OR = {
+						has_cosmetic_tag = MAN_manchukuo
+						has_cosmetic_tag = MAN_manchukuo_associate
+					}
+				}
+				drop_cosmetic_tag = yes
+			}
 		}
 	}
 }

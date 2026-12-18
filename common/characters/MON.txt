@@ -117,6 +117,9 @@ characters={
 			allowed  = {
 				original_tag = MON
 			}
+			available = {
+				has_completed_focus = MON_begin_the_five_year_plan
+			}
 			traits  = {
 				war_industrialist 
 			}
@@ -193,22 +196,22 @@ characters={
 	MON_sukhbaataryn_yanjmaa={
 		name="MON_sukhbaataryn_yanjmaa"
 		portraits={
-			army={
-				small="GFX_idea_generic_air_asia_3"
+			civilian={
+				small="gfx/interface/r56_idea_advisor_MON_Suekhbaataryn_Yanjmaa.dds"
 			}
 		}
 		advisor={
-			slot = air_chief
+			slot = political_advisor
 			idea_token = MON_sukhbaataryn_yanjmaa
 			allowed  = {
 				original_tag = MON
 			}
-			traits  = {
-				air_chief_all_weather_2 
+			available = {
+				has_completed_focus = MON_rehabilitate_the_intelligentsia
 			}
-			cost = 100
-			ai_will_do = {
-				factor = 1
+			traits  = {
+				education_reformer
+				popular_figurehead
 			}
 		}
 	}
@@ -272,6 +275,9 @@ characters={
 			allowed  = {
 				original_tag = MON
 			}
+			available = {
+				has_completed_focus = MON_reward_military_high_command
+			}
 			traits  = {
 				army_regrouping_2 
 			}
@@ -319,7 +325,7 @@ characters={
 				original_tag = MON
 			}
 			available = {
-				has_completed_focus = MON_spirit_of_genghis
+				has_completed_focus = MON_legacy_of_the_khanate
 			}
 			traits  = {
 				army_cavalry_3 
@@ -419,10 +425,347 @@ characters={
 			}
 
 			traits  = {
-				air_warfare_theorist 
+				air_warfare_theorist
 			}
 		}
 	}
 
+	##### Mongolia focus tree #####
+
+	MON_peljidiin_genden = {
+		name = MON_peljidiin_genden
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/MON/r56_portrait_MON_Peljidiin_Genden.dds"
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			traits = { MON_in_prison }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	MON_anandyn_amar = {
+		name = MON_anandyn_amar
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_mon_anandyn_amar"
+			}
+		}
+	}
+
+	# Generals
+	MON_gelegdorjiin_demid = {
+		name = MON_gelegdorjiin_demid
+		portraits = {
+			army = {
+				large = "gfx/leaders/MON/r56_portrait_MON_Gelegdorjiin_Demid.dds"
+			}
+		}
+		field_marshal = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	MON_lodongiin_dandar = {
+		name = MON_lodongiin_dandar
+		portraits = {
+			army = {
+				large = "gfx/leaders/MON/r56_portrait_MON_Lodongiin_Dandar.dds"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer trait_reckless }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	MON_tsendiin_olzvoy = {
+		name = MON_tsendiin_olzvoy
+		portraits = {
+			army = {
+				large = "gfx/leaders/MON/r56_portrait_MON_Tsendiin_Olzvoy.dds"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer harsh_leader trait_reckless }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	MON_andrei_getman = {
+		name = MON_andrei_getman
+		portraits = {
+			army = {
+				large = "GFX_Portrait_Soviet_Generic_land_1"
+				small = "GFX_Portrait_Soviet_Generic_land_1_small"
+			}
+		}
+	}
+
+	# Political advisors
+	MON_mikhael_frinovsky = {
+		name = MON_mikhael_frinovsky
+		portraits = {
+			army = {
+				small = "GFX_idea_mikhail_frinovsky"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_mikhael_frinovsky
+			can_be_fired = no
+			allowed = {
+				original_tag = MON
+			}
+			visible = {
+				has_completed_focus = MON_invite_NKVD
+			}
+			traits = {
+				head_of_the_nkvd_beriya_initial
+			}
+		}
+	}
+	MON_sonombaldzhiryn_buyannemech = {
+		name = MON_sonombaldzhiryn_buyannemech
+		portraits = {
+			civilian = {
+				small = "gfx/interface/rt56_idea_advisor_MON_sonombaldzshiryn_buyannemech.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_sonombaldzhiryn_buyannemech
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_bring_in_soviet_experts
+			}
+			traits = {
+				devoted_communist
+			}
+		}
+	}
+	MON_banzarjavyn_baasanjav = {
+		name = MON_banzarjavyn_baasanjav
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_asia_1"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_banzarjavyn_baasanjav
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_reform_the_politburo
+			}
+			traits = {
+				MON_veteran_trade_unionist
+			}
+		}
+	}
+	MON_bat_ochiryn_eldev_ochir = {
+		name = MON_bat_ochiryn_eldev_ochir
+		portraits = {
+			civilian = {
+				small = "gfx/interface/r56_idea_advisor_MON_bat_ochiryn_eldev_ochir.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_bat_ochiryn_eldev_ochir
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_reform_the_politburo
+			}
+			traits = {
+				MON_militant_communist
+			}
+		}
+	}
+	MON_darizavyn_losol = {
+		name = MON_darizavyn_losol
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/MON/r56_portrait_MON_darizavyn_losol.dds"
+				small = "gfx/interface/r56_idea_advisor_MON_darizavyn_losol.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_darizavyn_losol
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_negotiate_the_release_of_dissidents
+			}
+			traits = {
+				MON_communist_intellectual
+			}
+		}
+	}
+	MON_yumjaagiin_tsedenbal = {
+		name = MON_yumjaagiin_tsedenbal
+		portraits = {
+			civilian = {
+				small = "gfx/interface/r56_idea_advisor_MON_yumjaagiin_tsedenbal.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_yumjaagiin_tsedenbal
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_negotiate_the_release_of_dissidents
+			}
+			traits = {
+				MON_socialist_economist
+			}
+		}
+	}
+	MON_dorjjavyn_luvsansharav = {
+		name = MON_dorjjavyn_luvsansharav
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_asia_2"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_dorjjavyn_luvsansharav
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_negotiate_the_release_of_dissidents
+			}
+			traits = {
+				MON_council_communist
+			}
+		}
+	}
+	MON_damdin_namcrai = {
+		name = MON_damdin_namcrai
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_asia_3"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = MON_damdin_namcrai
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_industrial_investments
+			}
+			traits = {
+				MON_minister_of_transport
+			}
+		}
+	}
+	MON_shagdaryn_gongor = {
+		name = MON_shagdaryn_gongor
+		portraits = {
+			army = {
+				small = "gfx/interface/r56_idea_advisor_MON_shagdaryn_gongor.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = MON_shagdaryn_gongor
+			ledger = army
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_reward_military_high_command
+			}
+			traits = {
+				army_infantry_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	MON_hamza_zaysanov = {
+		name = MON_hamza_zaysanov
+		portraits = {
+			army = {
+				small = "gfx/interface/r56_idea_advisor_MON_hamza_zaysanov.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = MON_hamza_zaysanov
+			ledger = air
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_mongolian_fighter_initiative
+			}
+			traits = {
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	MON_damchaagiin_demberel = {
+		name = MON_damchaagiin_demberel
+		portraits = {
+			army = {
+				small = "gfx/interface/r56_generic_pilot_asia_8.dds"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = MON_damchaagiin_demberel
+			ledger = air
+			allowed = {
+				original_tag = MON
+			}
+			available = {
+				has_completed_focus = MON_ash_and_shadow
+			}
+			traits = {
+				air_tactical_bombing_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
 
 }

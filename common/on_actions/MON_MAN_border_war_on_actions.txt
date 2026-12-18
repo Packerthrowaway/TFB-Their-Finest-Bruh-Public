@@ -1,0 +1,54 @@
+on_actions = {
+	on_daily_MON = {
+		effect = {
+			if = {
+				limit = { has_country_flag = MON_MAN_border_war }
+				MON_MAN_border_war_daily = yes
+			}
+		}
+	}
+
+	# ROOT is the capitulated country
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					MON = { has_country_flag = MON_MAN_border_war }
+					OR = {
+						tag = MON
+						tag = MAN
+					}
+				}
+				if = {
+					limit = { tag = MON }
+					set_global_flag = MON_MAN_border_war_result_MAN
+				}
+				else = {
+					set_global_flag = MON_MAN_border_war_result_MON
+				}
+				MON_MAN_end_border_war = yes
+			}
+		}
+	}
+
+	on_monthly_MON = {
+		effect = {
+			MON_MAN_border_tensions_monthly = yes
+		}
+	}
+
+	on_monthly_MAN = {
+		effect = {
+			MON_MAN_border_tensions_monthly = yes
+
+			if = {
+				limit = {
+					date > 1937.5.1
+					MAN_has_japanese_puppet_idea = yes
+					NOT = { has_global_flag = MON_MAN_border_war_started }
+				}
+				MAN_become_japanese_puppet = yes
+			}
+		}
+	}
+}

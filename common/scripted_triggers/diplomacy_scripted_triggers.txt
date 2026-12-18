@@ -515,6 +515,19 @@ DIPLOMACY_OFFER_DOCKING_RIGHTS_ENABLE_TRIGGER = {
 	}
 }
 DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
+	# Manchukuo-Mongolia border war
+	if = {
+		limit = {
+			OR = {
+				has_idea = MON_MAN_border_war_idea
+				FROM = { has_idea = MON_MAN_border_war_idea }
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = MON_MAN_border_war_no_lend_lease_tt
+			always = no
+		}
+	}
 	if = {
 		limit = {
 			has_game_rule = {
@@ -630,6 +643,19 @@ DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
 	}
 }
 DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
+	# Manchukuo-Mongolia border war
+	if = {
+		limit = {
+			OR = {
+				has_idea = MON_MAN_border_war_idea
+				FROM = { has_idea = MON_MAN_border_war_idea }
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = MON_MAN_border_war_no_lend_lease_tt
+			always = no
+		}
+	}
 	if = {
 		limit = {
 			has_game_rule = {
@@ -1002,6 +1028,13 @@ DIPLOMACY_LEAVE_FACTION_ENABLE_TRIGGER = {
 		}
 		custom_trigger_tooltip = {
 			tooltip = RULE_ANTI_COMINTERN_TROLL_TT
+			always = no
+		}
+	}
+	if = {
+		limit = { MAN_has_japanese_puppet_idea = yes }
+		custom_trigger_tooltip = {
+			tooltip = MAN_japanese_puppet_cant_leave_faction_tt
 			always = no
 		}
 	}

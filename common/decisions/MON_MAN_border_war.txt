@@ -1,0 +1,243 @@
+MON_MAN_border_war_category = {
+
+	MON_MAN_border_war_mission = {
+		icon = GFX_decision_generic_military
+		is_good = no
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					AND = {
+						ROOT = { tag = MON }
+						OR = {
+							state = 761 # Hailar
+							state = 612 # Xilinhot
+						}
+					}
+					AND = {
+						ROOT = { tag = MAN }
+						OR = {
+							state = 819 # Bayan Tumen
+							state = 817 # Sainshand
+						}
+					}
+				}
+			}
+		}
+
+		activation = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = MON_MAN_border_war_mission_available_tt
+				always = no
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { MON = { has_country_flag = MON_MAN_border_war } }
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			custom_effect_tooltip = MON_MAN_border_war_time_up_tt
+			if = {
+				limit = {
+					tag = MON
+					has_country_flag = MON_MAN_border_war
+				}
+				hidden_effect = {
+					MON_MAN_border_war_time_up = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	MON_MAN_border_war_victory_mission = {
+		icon = GFX_decision_generic_military
+		is_good = yes
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					AND = {
+						ROOT = { tag = MON }
+						OR = {
+							state = 761 # Hailar
+							state = 612 # Xilinhot
+						}
+					}
+					AND = {
+						ROOT = { tag = MAN }
+						OR = {
+							state = 819 # Bayan Tumen
+							state = 817 # Sainshand
+						}
+					}
+				}
+			}
+		}
+
+		activation = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = MON_MAN_border_war_victory_mission_available_tt
+				always = no
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				NOT = { MON = { has_country_flag = MON_MAN_border_war } }
+				NOT = { has_country_flag = MON_MAN_border_war_holds_targets }
+			}
+		}
+
+		days_mission_timeout = 30
+
+		timeout_effect = {
+			custom_effect_tooltip = MON_MAN_border_war_victory_mission_timeout_tt
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	MON_MAN_border_war_defeat_mission = {
+		icon = GFX_decision_generic_military
+		is_good = no
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					AND = {
+						ROOT = { tag = MON }
+						OR = {
+							state = 819 # Bayan Tumen
+							state = 817 # Sainshand
+						}
+					}
+					AND = {
+						ROOT = { tag = MAN }
+						OR = {
+							state = 761 # Hailar
+							state = 612 # Xilinhot
+						}
+					}
+				}
+			}
+		}
+
+		activation = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = MON_MAN_border_war_defeat_mission_available_tt
+				always = no
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				NOT = { MON = { has_country_flag = MON_MAN_border_war } }
+				AND = {
+					tag = MON
+					NOT = { MAN = { has_country_flag = MON_MAN_border_war_holds_targets } }
+				}
+				AND = {
+					tag = MAN
+					NOT = { MON = { has_country_flag = MON_MAN_border_war_holds_targets } }
+				}
+			}
+		}
+
+		days_mission_timeout = 30
+
+		timeout_effect = {
+			custom_effect_tooltip = MON_MAN_border_war_defeat_mission_timeout_tt
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	MON_concede_the_border_war = {
+		icon = GFX_decision_generic_break_treaty
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			tag = MON
+		}
+
+		available = {
+			has_war_with = MAN
+		}
+
+		days_remove = 7
+
+		remove_effect = {
+			custom_effect_tooltip = MON_MAN_border_war_MAN_wins_tt
+			if = {
+				limit = { has_country_flag = MON_MAN_border_war }
+				hidden_effect = {
+					set_global_flag = MON_MAN_border_war_result_MAN
+					MON_MAN_end_border_war = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0 # AI never concedes
+		}
+	}
+
+	MAN_concede_the_border_war = {
+		icon = GFX_decision_generic_break_treaty
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			tag = MAN
+		}
+
+		available = {
+			has_war_with = MON
+		}
+
+		days_remove = 7
+
+		remove_effect = {
+			custom_effect_tooltip = MON_MAN_border_war_MON_wins_tt
+			if = {
+				limit = { MON = { has_country_flag = MON_MAN_border_war } }
+				hidden_effect = {
+					set_global_flag = MON_MAN_border_war_result_MON
+					MON_MAN_end_border_war = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 1
+				surrender_progress > 0.1
+			}
+		}
+	}
+}

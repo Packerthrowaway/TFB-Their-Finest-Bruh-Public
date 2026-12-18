@@ -1,0 +1,54 @@
+MON_CHI_jiuquan_war_category = {
+
+	MON_CHI_jiuquan_war_mission = {
+		icon = border_war
+		is_good = no
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 760 # Dabancheng
+				state = 756 # Jiuquan
+			}
+		}
+
+		activation = {
+			always = no
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = MON_CHI_jiuquan_war_mission_available_tt
+				always = no
+			}
+		}
+
+		cancel_trigger = {
+			NOT = { has_country_flag = MON_CHI_jiuquan_war }
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			custom_effect_tooltip = MON_CHI_jiuquan_war_time_up_tt
+			if = {
+				limit = {
+					has_border_war_between = {
+						attacker = 760
+						defender = 756
+					}
+				}
+				cancel_border_war = {
+					attacker = 760
+					defender = 756
+				}
+			}
+			else = {
+				clr_country_flag = MON_CHI_jiuquan_war
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

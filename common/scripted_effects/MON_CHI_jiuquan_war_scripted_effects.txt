@@ -1,0 +1,48 @@
+# Scope: Mongolia
+MON_CHI_start_jiuquan_war = {
+	custom_effect_tooltip = MON_CHI_start_jiuquan_war_tt
+	set_country_flag = MON_CHI_jiuquan_war
+
+	hidden_effect = {
+		start_border_war = {
+			change_state_after_war = no
+			attacker = {
+				state = 760 # Dabancheng
+				num_provinces = 2
+				on_win = mon_chi_jiuquan_war.2
+				on_lose = mon_chi_jiuquan_war.3
+				on_cancel = mon_chi_jiuquan_war.4
+				overlord_fights = no # fights on even as a subject
+			}
+			defender = {
+				state = 756 # Jiuquan
+				num_provinces = 2
+				on_win = mon_chi_jiuquan_war.3
+				on_lose = mon_chi_jiuquan_war.2
+				on_cancel = mon_chi_jiuquan_war.4
+			}
+		}
+		activate_mission = MON_CHI_jiuquan_war_mission
+		CHI = { country_event = { id = mon_chi_jiuquan_war.1 hours = 1 } }
+	}
+}
+
+# Mongolia wins. Scope: Mongolia
+MON_CHI_jiuquan_war_MON_wins = {
+	if = {
+		limit = { 756 = { is_owned_by = CHI } }
+		transfer_state = 756 # Jiuquan
+	}
+	if = {
+		limit = { 1040 = { is_owned_by = CHI } }
+		transfer_state = 1040 # Alxa
+	}
+	if = {
+		limit = { 616 = { is_owned_by = CHI } }
+		transfer_state = 616 # Ningxia
+	}
+	if = {
+		limit = { 621 = { is_owned_by = CHI } }
+		transfer_state = 621 # Suiyuan
+	}
+}
