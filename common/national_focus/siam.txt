@@ -9222,14 +9222,6 @@
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
-			hidden_effect = {
-				country_event = {
-					id = siam.35
-					days = 30
-					random_days = 30
-				}
-			}
-
 			custom_effect_tooltip = SIA_reluctant_submission_tt
 
 			if = {
@@ -9761,35 +9753,6 @@
 
 		completion_reward = {
 			add_ideas = idea_SIA_joint_military_command
-		}
-	}
-
-	focus = {
-		id = SIA_demand_repatriation
-		icon = GFX_goal_generic_demand_territory
-		x = 0
-		y = 1
-		relative_position_id = SIA_joint_asian_military_command
-		prerequisite = { focus = SIA_joint_asian_military_command }
-		#mutually_exclusive = { focus =  }
-		cost = 5
-		ai_will_do = {
-			factor = 200
-		}
-		available = {
-			any_war_score > 8
-			SIA_aligned_with_japan = yes
-		}
-		#allow_branch = {
-		#}
-		search_filters = { FOCUS_FILTER_POLITICAL }
-
-		completion_reward = {
-			JAP = {
-				country_event = {
-					id = siam.36
-				}
-			}
 		}
 	}
 
